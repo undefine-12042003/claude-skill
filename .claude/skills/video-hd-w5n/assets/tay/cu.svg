@@ -1,0 +1,29 @@
+<!-- Đầu bút ở (0,0). Màu da: {{skin}} {{shade}} {{deep}} -->
+<g>
+<defs>
+<linearGradient id="hArm" x1="0" x2="1"><stop offset="0" stop-color="{{shade}}"/><stop offset=".35" stop-color="{{skin}}"/><stop offset=".75" stop-color="{{skin}}"/><stop offset="1" stop-color="{{deep}}"/></linearGradient>
+<linearGradient id="hFin" x1="0" y1="0" x2=".5" y2="1"><stop offset="0" stop-color="{{light}}"/><stop offset=".5" stop-color="{{skin}}"/><stop offset="1" stop-color="{{shade}}"/></linearGradient>
+<linearGradient id="hPen" x1="0" x2="1" y1=".6" y2=".4"><stop offset="0" stop-color="#5d6670"/><stop offset=".4" stop-color="#c3cad1"/><stop offset="1" stop-color="#6d7680"/></linearGradient>
+<filter id="hSh" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="13"/></filter>
+<filter id="hSoft" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="6"/></filter>
+</defs>
+<path d="M40 60 C120 0 270 30 290 150 C305 270 240 330 225 420 L150 1400 L-130 1400 L20 420 C-20 300 0 160 40 60Z" fill="#000" opacity=".2" filter="url(#hSh)" transform="translate(16 14)"/>
+<path d="M150 22 C205 4 262 40 276 108 C292 190 268 262 236 330 C218 374 212 420 206 470 L130 1400 L-150 1400 L26 470 C28 410 4 350 6 280 C8 210 60 60 150 22Z" fill="url(#hArm)"/>
+<path d="M208 66 C262 74 282 122 270 168 C262 200 230 214 204 206 C176 196 170 160 178 128Z" fill="url(#hFin)"/>
+<path d="M200 168 C252 166 270 206 252 246 C240 272 208 280 186 268 C162 252 162 216 176 194Z" fill="url(#hFin)"/>
+<path d="M184 236 C230 236 240 272 222 304 C208 326 178 330 160 316 C142 298 146 268 160 252Z" fill="url(#hFin)"/>
+<path d="M184 172 Q210 200 258 184 M168 250 Q196 280 242 262 M156 312 Q180 332 214 316" fill="none" stroke="{{deep}}" stroke-width="7" stroke-linecap="round" opacity=".75"/>
+<path d="M70 130 C110 100 170 110 178 170 C184 230 150 300 100 310 C60 300 44 190 70 130Z" fill="{{deep}}" opacity=".6" filter="url(#hSoft)"/>
+<path d="M0 0 L20 24 L8 32Z" fill="#23272c"/>
+<path d="M7 30 L21 22 L42 50 L24 62Z" fill="#454c54"/>
+<path d="M22 58 L46 46 L168 254 Q160 276 136 272Z" fill="url(#hPen)"/>
+<path d="M136 272 Q160 276 168 254 L160 240 L127 257Z" fill="#4a525b"/>
+<path d="M44 48 C62 18 116 8 166 24 C216 42 232 92 206 116 C178 132 150 106 118 92 C96 84 80 88 62 92 C42 90 34 68 44 48Z" fill="url(#hFin)"/>
+<path d="M62 92 C82 86 98 84 120 93 C150 106 178 132 206 116" fill="none" stroke="{{deep}}" stroke-width="6" stroke-linecap="round" opacity=".7"/>
+<path d="M44 50 C50 38 62 30 76 28 C80 42 70 58 52 64 C44 62 42 56 44 50Z" fill="{{nail}}" opacity=".85"/>
+<path d="M130 30 Q138 42 132 58 M146 32 Q154 46 148 64" fill="none" stroke="{{shade}}" stroke-width="4" stroke-linecap="round"/>
+<path d="M44 104 C64 92 86 106 88 128 C94 176 118 230 116 300 C112 372 70 424 26 430 C-6 380 0 310 12 252 C20 206 24 130 44 104Z" fill="url(#hFin)"/>
+<path d="M88 128 C94 176 118 230 116 300 C114 340 100 372 80 396" fill="none" stroke="{{deep}}" stroke-width="6" stroke-linecap="round" opacity=".6"/>
+<path d="M46 110 C58 100 74 108 77 124 C78 140 66 150 52 148 C40 142 38 122 46 110Z" fill="{{nail}}" opacity=".85"/>
+<path d="M34 214 Q52 206 74 214 M32 228 Q52 220 78 230" fill="none" stroke="{{shade}}" stroke-width="4" stroke-linecap="round"/>
+</g>

@@ -1,0 +1,7 @@
+# Mỗi dòng một câu. Dòng trống = nghỉ dài hơn. Dòng bắt đầu bằng # bị bỏ qua.
+Xin chào các bạn, đây là giọng đọc giống video mẫu.
+Mỗi câu nên ngắn, đọc một hơi là hết.
+
+# Mốc giờ (tùy chọn) để khớp với hình; {Tên giọng} để đổi người đọc.
+[0:09] Câu này bắt đầu đúng giây thứ chín.
+[0:13] {Trúc Ly} Còn đây là một giọng nữ, vào ở giây mười ba.

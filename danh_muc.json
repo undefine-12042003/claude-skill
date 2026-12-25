@@ -1,0 +1,20 @@
+[
+  {"nhom": "Làm video", "mo_ta": "Từ chủ đề đến bộ file sẵn sàng đăng YouTube và TikTok.", "skill": {
+    "lam-video": "Quy trình trọn gói: kịch bản, dựng video, ảnh bìa, nội dung đăng. Gọi ba skill bên dưới.",
+    "video-hd-w5n": "Dựng video whiteboard Full HD/4K có tay vẽ, giọng đọc và phụ đề.",
+    "ghep-giong-w5n": "Tạo giọng đọc tiếng Việt và ghép vào video có sẵn.",
+    "thumbnail-video": "Làm ảnh bìa YouTube 16:9 và TikTok 9:16.",
+    "noi-dung-dang-video": "Soạn tiêu đề, mô tả, hashtag, caption và kiểm tra giới hạn ký tự."}},
+  {"nhom": "Phân tích và lập kế hoạch", "mo_ta": "Dùng trước khi sửa code trong các repo NTVV F&B.", "skill": {
+    "propose-solution": "Đề xuất 2–3 phương án kèm ưu nhược điểm và khuyến nghị.",
+    "plan-task": "Lập plan triển khai cho tính năng, bug hoặc mã Jira.",
+    "check-bug": "Điều tra bug, tìm root cause, viết script SQL fix data nếu cần."}},
+  {"nhom": "Viết và sửa code", "mo_ta": "Thực hiện thay đổi theo plan hoặc báo cáo.", "skill": {
+    "implement-plan": "Triển khai code theo file plan, từng bước một.",
+    "fix-bug": "Sửa bug tối thiểu đúng root cause, thêm test hồi quy nếu repo có test."}},
+  {"nhom": "Kiểm tra chất lượng", "mo_ta": "Dùng trước khi tạo PR hoặc bàn giao QA.", "skill": {
+    "review-code": "Review thay đổi theo nghiệp vụ và quy ước dự án, không sửa code.",
+    "write-testcase": "Viết test case cho QA, xuất Markdown và CSV."}},
+  {"nhom": "Tiện ích", "mo_ta": "", "skill": {
+    "find-skills": "Tìm và cài thêm skill từ cộng đồng."}}
+]

@@ -1,0 +1,17 @@
+{
+  "youtube": [
+    { "bg": { "color": "#ffd400", "color2": "#ff9d1e", "rays": "rgba(255,255,255,.28)", "center": [1400, 560] },
+      "items": [
+        { "art": "person", "x": 1400, "y": 640, "w": 760, "half": true, "pose": "wow", "shirt": "blue" },
+        { "text": "SAI Ở\nĐÂU?", "x": 560, "y": 420, "size": 280, "color": "#ffffff", "rotate": -4 },
+        { "text": "Bấm xem ngay", "x": 560, "y": 880, "size": 120, "color": "#ffffff", "box": "#d9434e", "rotate": -4 }
+      ] }
+  ],
+  "tiktok": [
+    { "bg": { "color": "#ffd400", "color2": "#ff9d1e", "rays": "rgba(255,255,255,.28)", "center": [540, 1150] },
+      "items": [
+        { "art": "person", "x": 540, "y": 1200, "w": 760, "half": true, "pose": "wow", "shirt": "blue" },
+        { "text": "SAI Ở\nĐÂU?", "x": 540, "y": 600, "size": 260, "color": "#ffffff", "rotate": -4 }
+      ] }
+  ]
+}

@@ -1,0 +1,52 @@
+===== YOUTUBE =====
+
+[TIÊU ĐỀ — chọn 1]
+1. {{tiêu đề khuyên dùng}}
+2. {{phương án 2}}
+3. {{phương án 3}}
+
+[MÔ TẢ — dán nguyên khối, đã kèm hashtag]
+{{2 câu đầu: điều người xem nhận được, có từ khóa chính}}
+
+{{3-5 dòng nói rõ nội dung video}}
+
+NỘI DUNG
+0:00 {{chương 1}}
+0:20 {{chương 2}}
+0:45 {{chương 3}}
+
+NGUỒN
+- {{tên nguồn}}: {{link}}
+
+{{lời kêu gọi: câu hỏi để bình luận, đăng ký}}
+
+#{{hashtag1}} #{{hashtag2}} #{{hashtag3}}
+
+[THẺ TAG — dán vào ô Tags]
+{{tag 1, tag 2, tag 3}}
+
+[BÌNH LUẬN GHIM]
+{{câu hỏi mở}}
+
+[CÀI ĐẶT KHI ĐĂNG]
+- Ảnh bìa: thumbnail_youtube_1.jpg
+- Phụ đề: {{tên file .srt}}, ngôn ngữ Tiếng Việt
+- Danh mục: {{Giáo dục / Khoa học và công nghệ / ...}}
+
+===== TIKTOK =====
+
+[TIÊU ĐỀ — chữ mở đầu]
+{{câu móc ngắn}}
+
+[CAPTION — dán nguyên khối, đã kèm hashtag]
+{{câu móc dưới 100 ký tự}}
+
+{{2-4 câu, 1 câu hỏi để bình luận}}
+
+#{{tối đa 5 hashtag}}
+
+[BÌNH LUẬN GHIM]
+{{câu hỏi hoặc gợi ý phần 2}}
+
+[CÀI ĐẶT KHI ĐĂNG]
+- Ảnh bìa: thumbnail_tiktok_1.jpg

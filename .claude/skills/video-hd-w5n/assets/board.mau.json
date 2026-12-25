@@ -1,0 +1,61 @@
+{
+  "title": "Học kỹ năng mới mà không bỏ cuộc",
+  "voice": { "engine": "vieneu", "name": "Hải Đăng", "speed": 1.05 },
+  "beats": [
+    { "id": "mo-1", "frame": [0, 0],
+      "say": "Bạn đã bao giờ hào hứng học một thứ mới, rồi bỏ cuộc chỉ sau vài tuần chưa?",
+      "do": [
+        { "draw": [{ "art": "blob", "x": 480, "y": 640, "w": 760 }, { "art": "person", "pose": "cheer", "half": true, "x": 480, "y": 610, "w": 480 }, { "art": "desk", "x": 480, "y": 890, "w": 780 }, { "art": "laptop", "x": 640, "y": 780, "w": 260 }, { "art": "plant", "x": 200, "y": 745, "w": 120 }], "id": "hao-hung" },
+        { "text": "HÀO HỨNG", "x": 480, "y": 170, "size": 96, "color": "#4a68c0", "at": "hào hứng" },
+        { "shape": "arrow", "from": [900, 560], "to": [1110, 560], "bend": -0.25, "at": "rồi bỏ cuộc" },
+        { "draw": { "art": "person", "pose": "sad", "shirt": "grey", "x": 1430, "y": 640, "w": 440 } },
+        { "text": "BỎ CUỘC", "x": 1430, "y": 170, "size": 96, "color": "#d9434e" }
+      ] },
+    { "id": "mo-2",
+      "say": "Đừng vội trách mình lười. Có thể bạn chỉ đang thiếu một lộ trình.",
+      "do": [
+        { "shape": "cross", "x": 1430, "y": 170, "w": 460, "h": 120, "color": "#1d1d1f", "stroke": 9 },
+        { "shape": "cloud", "x": 1010, "y": 270, "w": 380, "h": 280, "tail": [1270, 420], "at": "Có thể bạn" },
+        { "draw": { "art": "question", "x": 1010, "y": 265, "w": 90 }, "dur": 0.8 }
+      ] },
+    { "id": "b1", "frame": [0, 1],
+      "say": "Bước một: chọn một mục tiêu thật nhỏ. Nhỏ đến mức hôm nào mệt bạn vẫn làm được. Đừng nói học tiếng Anh, hãy nói học mười từ mỗi ngày.",
+      "do": [
+        { "text": "1. MỤC TIÊU THẬT NHỎ", "id": "td1", "x": 960, "y": 130, "size": 100, "color": "#ee7d31" },
+        { "draw": { "art": "target", "x": 400, "y": 610, "w": 480 }, "id": "bia" },
+        { "text": "Học tiếng Anh", "x": 1290, "y": 420, "size": 80, "at": "học tiếng Anh", "id": "mo-ho" },
+        { "shape": "cross", "x": 1290, "y": 420, "w": 540, "h": 90, "color": "#d9434e", "stroke": 9, "dur": 0.5 },
+        { "text": "10 từ mỗi ngày", "x": 1290, "y": 670, "size": 96, "color": "#3fa37c", "at": "học mười từ" },
+        { "shape": "underline", "x": 1290, "y": 750, "w": 620, "color": "#3fa37c", "stroke": 9 }
+      ] },
+    { "id": "b2", "frame": [1, 1],
+      "say": "Bước hai: gắn nó vào một thói quen có sẵn, để khỏi phải nhớ. Ví dụ, cứ pha cà phê xong là ngồi vào bàn học ngay, học xong mới được lướt điện thoại.",
+      "do": [
+        { "text": "2. GẮN VÀO THÓI QUEN", "x": 960, "y": 130, "size": 100, "color": "#6a5acd" },
+        { "draw": [{ "art": "clock", "x": 260, "y": 380, "w": 210 }, { "art": "person", "pose": "point", "hair": "long", "shirt": "teal", "x": 480, "y": 700, "w": 440 }] },
+        { "shape": "bubble", "x": 1290, "y": 470, "w": 860, "h": 330, "tail": [800, 720], "at": "Ví dụ" },
+        { "text": "Pha cà phê xong\n= ngồi vào bàn học", "x": 1290, "y": 470, "size": 78 },
+        { "draw": { "art": "books", "x": 1320, "y": 860, "w": 340 }, "dur": 1.2 }
+      ] },
+    { "id": "b3", "frame": [1, 2],
+      "say": "Bước ba: ghi lại tiến bộ mỗi ngày, chỉ cần một dấu tích. Nhìn con đường mình đã đi, tự nhiên bạn sẽ muốn đi tiếp, vì bỏ thì tiếc lắm.",
+      "do": [
+        { "text": "3. GHI LẠI TIẾN BỘ", "x": 960, "y": 130, "size": 100, "color": "#3fa37c" },
+        { "draw": { "art": "board", "x": 420, "y": 640, "w": 500 } },
+        { "draw": [{ "art": "road", "x": 1280, "y": 640, "w": 900 }], "id": "duong", "at": "Nhìn con đường" },
+        { "draw": { "art": "trophy", "x": 1700, "y": 400, "w": 200 }, "dur": 0.9 }
+      ] },
+    { "id": "tong",
+      "say": "Vậy là đủ ba bước, chẳng có gì to tát cả.",
+      "do": [ { "cam": { "fit": ["td1", "bia", "duong"] }, "dur": 1.4 } ] },
+    { "id": "ket", "frame": [1, 3],
+      "say": "Nhỏ thôi, đều đặn, và nhìn thấy được. Chúc bạn không bỏ cuộc lần này!",
+      "do": [
+        { "text": "NHỎ THÔI", "x": 1240, "y": 250, "size": 110, "color": "#ee7d31", "dur": 0.7 },
+        { "text": "ĐỀU ĐẶN", "x": 1240, "y": 430, "size": 110, "color": "#6a5acd", "at": "đều đặn", "dur": 0.7 },
+        { "text": "THẤY ĐƯỢC", "x": 1240, "y": 610, "size": 110, "color": "#3fa37c", "at": "và nhìn", "dur": 0.8, "id": "chot" },
+        { "draw": { "art": "person", "pose": "cheer", "x": 460, "y": 580, "w": 540 }, "at": "Chúc bạn", "dur": 1.6 },
+        { "blink": "chot", "dur": 2.2 }
+      ], "gap": 1.8 }
+  ]
+}
