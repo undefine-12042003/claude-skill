@@ -5,6 +5,9 @@
     "ghep-giong-w5n": "Tạo giọng đọc tiếng Việt và ghép vào video có sẵn.",
     "thumbnail-video": "Làm ảnh bìa YouTube 16:9 và TikTok 9:16.",
     "noi-dung-dang-video": "Soạn tiêu đề, mô tả, hashtag, caption và kiểm tra giới hạn ký tự."}},
+  {"nhom": "ios-template-web-app", "mo_ta": "Mẫu giao diện phong cách iOS sạch: chữ mảnh, không viền, không đổ bóng, có sáng/tối.", "skill": {
+    "style-landing-page": "Landing page và trang chính sách, hỗ trợ bằng HTML/CSS thuần.",
+    "style-app-ios": "Giao diện app cho web (HTML/CSS/JS) và Flutter, màu chủ đạo tự chọn."}},
   {"nhom": "Phân tích và lập kế hoạch", "mo_ta": "Dùng trước khi sửa code trong các repo NTVV F&B.", "skill": {
     "propose-solution": "Đề xuất 2–3 phương án kèm ưu nhược điểm và khuyến nghị.",
     "plan-task": "Lập plan triển khai cho tính năng, bug hoặc mã Jira.",

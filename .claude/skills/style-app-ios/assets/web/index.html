@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#FFFFFF" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <title>[Tên app]</title>
+  <link rel="stylesheet" href="app.css" />
+  <script src="palette.js"></script>
+  <script>
+    // Áp màu trước khi vẽ để không chớp trắng.
+    const settings = { mode: 'system', accent: '#E8638C', ...JSON.parse(localStorage.getItem('giao-dien') || '{}') };
+    applyPalette(settings.mode, settings.accent);
+  </script>
+</head>
+<body>
+  <!-- Bộ icon nét mảnh, dùng: <svg class="i"><use href="#i-home" /></svg> -->
+  <svg style="display:none">
+    <symbol id="i-home" viewBox="0 0 24 24"><path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1Z" /></symbol>
+    <symbol id="i-gear" viewBox="0 0 24 24"><path d="M4 7h9M19 7h1M4 17h1M11 17h9" /><circle cx="16" cy="7" r="2.5" /><circle cx="8" cy="17" r="2.5" /></symbol>
+    <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14" /></symbol>
+    <symbol id="i-chev" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7" /></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5" /></symbol>
+    <symbol id="i-up" viewBox="0 0 24 24"><path d="M12 19V5M6 11l6-6 6 6" /></symbol>
+    <symbol id="i-down" viewBox="0 0 24 24"><path d="M12 5v14M6 13l6 6 6-6" /></symbol>
+    <symbol id="i-tag" viewBox="0 0 24 24"><path d="M3 4v7l10 10 8-8L11 3H4a1 1 0 0 0-1 1Z" /><circle cx="8" cy="8" r="1" /></symbol>
+  </svg>
+
+  <div class="app">
+    <svg class="waves" viewBox="0 0 396 812" preserveAspectRatio="none" aria-hidden="true"><path d="M166 0C198 81 309 49 396 162V0ZM0 650C119 568 218 771 396 633V812H0Z" /></svg>
+
+    <main class="page">
+      <h1>Trang chủ</h1>
+      <div class="hero">Con số chính<b>1.234</b>Một câu so sánh ngắn</div>
+      <div class="stats">
+        <div class="stat"><span class="bubble" style="--c:var(--good)"><svg class="i"><use href="#i-down" /></svg></span><div class="grow"><small>Số phụ</small><span style="color:var(--good)">567</span></div></div>
+        <div class="stat"><span class="bubble"><svg class="i"><use href="#i-up" /></svg></span><div class="grow"><small>Số phụ</small>89</div></div>
+      </div>
+      <div class="title"><h2>Danh sách</h2><button class="link" type="button">Xem thêm</button></div>
+      <div class="card">
+        <button class="row" type="button"><span class="bubble" style="--c:#F08A5D"><svg class="i"><use href="#i-tag" /></svg></span><span class="grow">Mục 1<div class="sub">Thông tin phụ</div></span><svg class="i chev"><use href="#i-chev" /></svg></button>
+        <button class="row" type="button"><span class="bubble" style="--c:#4A8FE7"><svg class="i"><use href="#i-tag" /></svg></span><span class="grow">Mục 2<div class="sub">Thông tin phụ</div></span><svg class="i chev"><use href="#i-chev" /></svg></button>
+        <button class="row" type="button"><span class="bubble" style="--c:#2FA38A"><svg class="i"><use href="#i-tag" /></svg></span><span class="grow">Mục 3<div class="sub">Thông tin phụ</div></span><svg class="i chev"><use href="#i-chev" /></svg></button>
+      </div>
+      <div class="title"><h2>Tiến độ</h2><span class="sub">63%</span></div>
+      <div class="card pad"><div class="track"><b style="width:63%"></b></div></div>
+    </main>
+
+    <main class="page after">
+      <h1>Cài đặt</h1>
+      <div class="title"><h2>Chế độ</h2></div>
+      <div class="seg" id="mode" role="radiogroup" aria-label="Chế độ" style="--n:3">
+        <label><input type="radio" name="mode" value="light" />Sáng</label>
+        <label><input type="radio" name="mode" value="dark" />Tối</label>
+        <label><input type="radio" name="mode" value="system" />Hệ thống</label>
+      </div>
+      <div class="title"><h2>Màu chủ đạo</h2></div>
+      <div class="card pad swatches" id="accents"></div>
+      <div class="title"><h2>Tùy chọn</h2></div>
+      <div class="card">
+        <label class="field"><span>Một tùy chọn</span><input class="switch" type="checkbox" role="switch" checked /></label>
+        <label class="field"><span>Tùy chọn khác</span><input class="switch" type="checkbox" role="switch" /></label>
+      </div>
+    </main>
+
+    <nav class="tabs" aria-label="Thanh tab">
+      <button type="button" data-tab="0" aria-current="page"><svg class="i"><use href="#i-home" /></svg><small>Trang chủ</small></button>
+      <button type="button" id="add" aria-label="Thêm"><span class="plus"><svg class="i"><use href="#i-plus" /></svg></span></button>
+      <button type="button" data-tab="1"><svg class="i"><use href="#i-gear" /></svg><small>Cài đặt</small></button>
+    </nav>
+  </div>
+
+  <dialog class="sheet" id="sheet" aria-labelledby="sheet-title">
+    <form method="dialog">
+      <header><button class="link" id="cancel" type="button">Hủy</button><h2 id="sheet-title">Thêm mục</h2></header>
+      <div class="card">
+        <label class="field"><span>Tên</span><input id="name" placeholder="Nhập tên" autocomplete="off" autofocus /></label>
+        <label class="field"><span>Bật nhắc</span><input class="switch" type="checkbox" role="switch" checked /></label>
+      </div>
+      <button class="btn" id="save" type="submit" disabled>Lưu</button>
+    </form>
+  </dialog>
+
+  <script>
+    const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
+
+    // Đổi tab: trang mới trượt vào từ phía của tab đó.
+    const pages = $$('.page'), tabs = $$('.tabs [data-tab]');
+    const openTab = n => {
+      pages.forEach((p, i) => { p.classList.toggle('before', i < n); p.classList.toggle('after', i > n); });
+      tabs.forEach((t, i) => i === n ? t.setAttribute('aria-current', 'page') : t.removeAttribute('aria-current'));
+    };
+    tabs.forEach((t, i) => t.addEventListener('click', () => openTab(i)));
+
+    // Sáng/tối và màu chủ đạo.
+    const save = change => {
+      Object.assign(settings, change);
+      localStorage.setItem('giao-dien', JSON.stringify(settings));
+      applyPalette(settings.mode, settings.accent);
+      drawSettings();
+    };
+    const radios = $$('#mode input');
+    const drawSettings = () => {
+      radios.forEach((r, i) => { r.checked = r.value === settings.mode; if (r.checked) $('#mode').style.setProperty('--at', i); });
+      $$('#accents button').forEach(b => b.setAttribute('aria-pressed', b.value === settings.accent));
+    };
+    radios.forEach(r => r.addEventListener('change', () => save({ mode: r.value })));
+    for (const c of ['#E8638C', '#F08A5D', '#D9A020', '#2FA38A', '#4A8FE7', '#5B6EE1', '#8A6BDB', '#E5544B', '#8E8E93']) {
+      const b = Object.assign(document.createElement('button'), { type: 'button', value: c, ariaLabel: 'Màu ' + c, innerHTML: '<svg class="i"><use href="#i-check" /></svg>' });
+      b.style.background = c;
+      b.style.color = palette('light', c)['on-accent'];
+      b.addEventListener('click', () => save({ accent: c }));
+      $('#accents').append(b);
+    }
+    drawSettings();
+    matchMedia('(prefers-color-scheme: dark)').addEventListener('change', () => applyPalette(settings.mode, settings.accent));
+
+    // Tờ thêm mục. Bấm ra ngoài thì đóng.
+    $('#add').addEventListener('click', () => $('#sheet').showModal());
+    $('#sheet').addEventListener('click', e => { if (e.target === $('#sheet')) $('#sheet').close(); });
+    $('#cancel').addEventListener('click', () => $('#sheet').close());
+    $('#name').addEventListener('input', e => { $('#save').disabled = !e.target.value.trim(); });
+  </script>
+</body>
+</html>

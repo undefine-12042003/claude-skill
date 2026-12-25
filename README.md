@@ -1,6 +1,6 @@
 # claude-skill
 
-Bộ 13 skill Claude cá nhân, tự đồng bộ hằng ngày từ `~/.claude/skills`.
+Bộ 15 skill Claude cá nhân, tự đồng bộ hằng ngày từ `~/.claude/skills`.
 
 ## Danh mục
 
@@ -15,6 +15,15 @@ Từ chủ đề đến bộ file sẵn sàng đăng YouTube và TikTok.
 | [ghep-giong-w5n](.claude/skills/ghep-giong-w5n/SKILL.md) | Tạo giọng đọc tiếng Việt và ghép vào video có sẵn. | [zip](claude-ai/ghep-giong-w5n.zip) |
 | [thumbnail-video](.claude/skills/thumbnail-video/SKILL.md) | Làm ảnh bìa YouTube 16:9 và TikTok 9:16. | [zip](claude-ai/thumbnail-video.zip) |
 | [noi-dung-dang-video](.claude/skills/noi-dung-dang-video/SKILL.md) | Soạn tiêu đề, mô tả, hashtag, caption và kiểm tra giới hạn ký tự. | [zip](claude-ai/noi-dung-dang-video.zip) |
+
+### ios-template-web-app
+
+Mẫu giao diện phong cách iOS sạch: chữ mảnh, không viền, không đổ bóng, có sáng/tối.
+
+| Skill | Công dụng | Bản claude.ai |
+|---|---|---|
+| [style-landing-page](.claude/skills/style-landing-page/SKILL.md) | Landing page và trang chính sách, hỗ trợ bằng HTML/CSS thuần. | [zip](claude-ai/style-landing-page.zip) |
+| [style-app-ios](.claude/skills/style-app-ios/SKILL.md) | Giao diện app cho web (HTML/CSS/JS) và Flutter, màu chủ đạo tự chọn. | [zip](claude-ai/style-app-ios.zip) |
 
 ### Phân tích và lập kế hoạch
 
