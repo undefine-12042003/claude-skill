@@ -15,6 +15,6 @@
   {"nhom": "Kiểm tra chất lượng", "mo_ta": "Dùng trước khi tạo PR hoặc bàn giao QA.", "skill": {
     "review-code": "Review thay đổi theo nghiệp vụ và quy ước dự án, không sửa code.",
     "write-testcase": "Viết test case cho QA, xuất Markdown và CSV."}},
-  {"nhom": "Tiện ích", "mo_ta": "", "skill": {
+  {"nhom": "Tiện ích", "mo_ta": "Công cụ hỗ trợ chung.", "skill": {
     "find-skills": "Tìm và cài thêm skill từ cộng đồng."}}
 ]

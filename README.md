@@ -46,6 +46,8 @@ Dùng trước khi tạo PR hoặc bàn giao QA.
 
 ### Tiện ích
 
+Công cụ hỗ trợ chung.
+
 | Skill | Công dụng | Bản claude.ai |
 |---|---|---|
 | [find-skills](.claude/skills/find-skills/SKILL.md) | Tìm và cài thêm skill từ cộng đồng. | [zip](claude-ai/find-skills.zip) |
