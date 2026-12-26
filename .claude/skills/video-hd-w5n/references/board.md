@@ -8,8 +8,8 @@ Mẫu chạy được: `assets/board.mau.json`.
   "music": { "file": "nhac.mp3", "volume": 0.1 },                      // tùy chọn
   "font": "'Be Vietnam Pro'",                                          // tùy chọn
   "hand": { "show": true, "scale": 0.95 },                             // style: E (mặc định, phẳng, bút chì) | A 3D tay trần | B 3D áo len | C 3D vest | D hoạt hình viền đậm | F nét mực | cu (tay cũ; chỉ kiểu này nhận skin, light, shade, deep, nail). file: SVG riêng, đầu bút ở (0,0)
-  "sketch": { "color": "#8f969f", "width": 2.4 },
-  "background": "#ffffff", "fps": 30, "panDur": 0.9,
+  "sketch": { "color": "#747c87", "width": 3 },
+  "background": "#ffffff", "fps": 30, "panDur": 0.7, "lienTuc": true,
   "beats": [ { "id": "mo", "frame": [0,0], "say": "Lời đọc.", "do": [ /* hành động */ ] } ]
 }
 ```
@@ -54,6 +54,17 @@ Chạy lần lượt vì chỉ có một bàn tay. Tùy chọn chung: `at` (giâ
 `person`: `pose` idle, point, wave, wow, think, sad, cheer, cross, shrug, hold · `mood` happy, open, wow, sad, worry, neutral · `hair` short, long, bun, curly, bald · `hairColor`, `shirt`, `pants`, `skin`, `shade` · `glasses`, `flip`, `half` (nửa người, đặt sau `desk`).
 
 Đồ vật: blob, bulb, laptop, phone, desk, plant, sofa, trophy, road, chart, board, books, search, target, clock, money, door, frame, question, heart, gear, house, burst (có `label`), rocket. Nhiều hình nhận `color`: mã màu hoặc navy, blue, sky, yellow, orange, red, green, teal, purple, grey.
+
+## Vẽ liên tục (`lienTuc`, mặc định bật)
+
+Khi nhịp có giọng đọc, engine bảo đảm tay luôn đang vẽ:
+
+1. Đổi `frame`: camera lia trong khoảng im cuối nhịp trước (0,7 giây), tay vẽ ngay khi tiếng cất lên.
+2. Mục đầu neo `at` muộn: engine đưa một hình không neo lên vẽ trước; không có thì vẽ luôn mục đầu, bỏ qua `at` của nó.
+3. Còn hở giữa hai mục: nét trước được vẽ chậm lại, rồi thêm nét nhấn quanh thứ đã vẽ.
+4. Hết thứ để nhấn: `check` báo "CÓ TIẾNG MÀ KHÔNG VẼ". Phải thêm hình thật vào nhịp đó.
+
+Tắt cho cả video bằng `"lienTuc": false` ở gốc `board.json`. Chỉ tắt khi người dùng yêu cầu.
 
 ## Căn giờ
 

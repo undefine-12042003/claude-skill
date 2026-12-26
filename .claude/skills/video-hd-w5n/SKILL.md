@@ -31,7 +31,9 @@ node $W art    <dự-án>                      # art.jpg: xem mọi hình có s�
 ## Những điều làm nên phong cách
 
 - **Mỗi khái niệm được vẽ đúng lúc nó được nhắc tới.** Dùng `"at": "cụm từ trong lời đọc"` để neo hình vào lời. Đây là thứ giữ mắt người xem, quan trọng hơn hình đẹp.
-- **Luôn có gì đó đang được vẽ.** Bản gốc hiếm khi đứng yên quá 4-5 giây. Lời dài thì thêm một chi tiết: mũi tên, gạch chân, bong bóng nghĩ.
+- **Có tiếng là có nét vẽ (bắt buộc).** Tiếng vừa cất lên thì tay phải bắt đầu vẽ ngay, và vẽ liên tục đến hết câu. Không bao giờ để khung trống hay hình đứng yên khi đang có giọng đọc. Engine tự lo phần lớn (`lienTuc`, xem board.md): lia máy trong lúc im tiếng, vẽ trước hình không neo `at`, kéo dài nét, thêm gạch chân, tô dạ quang, khung, tia sáng. Nhưng nét nhấn chỉ để lấp chỗ hở: nhịp dài hơn 8 giây thì phải có từ 3 thứ để vẽ trở lên.
+- **Mục đầu của mỗi nhịp đừng neo `at` vào cụm từ ở giữa hay cuối câu.** Đó là nguyên nhân chính gây khung trống. Muốn giữ chữ chốt tới cuối câu thì đặt một hình không có `at` để vẽ trong lúc chờ.
+- `check` in ra "Có tiếng X s, trong đó tay không vẽ Y s". Y phải dưới 12% của X và không còn dòng "CÓ TIẾNG MÀ KHÔNG VẼ". Chưa đạt thì chưa render.
 - **Tích lũy, không xóa.** Hình cũ ở lại khi hình mới xuất hiện cạnh nó; đầy khung thì lia sang `frame` mới. Tránh `fade` trừ khi thật cần.
 - **Chữ là từ khóa,** 2-5 từ, không chép lại lời đọc.
 - **Nền trắng, hình phẳng màu tươi.** Hình ghép nhiều món (người + bàn + cây + mảng nền `blob`) trông giàu hơn hẳn một biểu tượng lẻ.

@@ -48,7 +48,7 @@ async function buildBitmap(it,part,g){ // ảnh PNG/JPG: tách biên Sobel thàn
 function buildText(it,g){const lh=it.size*1.22,lines=it.text.split('\n'),y0=it.y-(lines.length-1)*lh/2,ax={left:'start',right:'end'}[it.align]||'middle',st=[];
  lines.forEach((tx,i)=>{const t=mk('text',{x:it.x,y:y0+i*lh+it.size*.35,'text-anchor':ax,'font-family':D.font,'font-weight':it.weight||800,'font-size':it.size,fill:it.color||'#1d1d1f'},g);t.textContent=tx;
   const b=t.getBBox(),id='c'+Math.random().toString(36).slice(2),cp=mk('clipPath',{id},g),r=mk('rect',{x:b.x-4,y:b.y-6,width:0,height:b.height+12},cp);t.setAttribute('clip-path',`url(#${id})`);
-  const w=b.width+8,waves=Math.max(1,tx.length*.8);st.push({len:w,lift:it.size*.6,at:s=>[b.x-4+s,y0+i*lh+Math.sin(s/w*waves*2*Math.PI)*it.size*.3],el:{style:{},setAttribute:(_,v)=>r.setAttribute('width',Math.max(0,w-v))}})});return st}
+  (it.dong||=[]).push([b.x,y0+i*lh-it.size*.38,b.width,it.size*.76]);const w=b.width+8,waves=Math.max(1,tx.length*.8);st.push({len:w,lift:it.size*.6,at:s=>[b.x-4+s,y0+i*lh+Math.sin(s/w*waves*2*Math.PI)*it.size*.3],el:{style:{},setAttribute:(_,v)=>r.setAttribute('width',Math.max(0,w-v))}})});return st}
 
 function shapePaths(it){const{x,y}=it,w=it.w||300,h=it.h||200,L=x-w/2,T=y-h/2,Rr=x+w/2,B=y+h/2;
  switch(it.shape){
@@ -66,11 +66,22 @@ function shapePaths(it){const{x,y}=it,w=it.w||300,h=it.h||200,L=x-w/2,T=y-h/2,Rr
 function buildShape(it,g){const closed=['cloud','bubble','box'].includes(it.shape);return shapePaths(it).map(d=>{if(closed||it.fill){const f=mk('path',{d,fill:it.fill||'#fff',opacity:0},g);(it.fills||=[]).push(f)}
   const e=mk('path',{d,fill:'none',stroke:it.color||'#1d1d1f','stroke-width':it.stroke||5,'stroke-linecap':'round','stroke-linejoin':'round'},g),len=e.getTotalLength();e.setAttribute('stroke-dasharray',`${len} ${len+1}`);return{el:e,len,lift:25,at:s=>{const p=e.getPointAtLength(s);return[p.x,p.y]}}})}
 
+// Nét nhấn tự thêm khi đang có tiếng mà hết thứ để vẽ: gạch chân, tô dạ quang, khung, tia, sao, nét nền
+function buildNhan(it,g,chu){const S=D.tall?[26,112,1054,1352]:[16,14,1904,1066],f=it.frame,k=(v,a,b)=>Math.min(b,Math.max(a,v)),X=v=>k(v,f[0]+S[0],f[0]+S[2]),Y=v=>k(v,f[1]+S[1],f[1]+S[3]);
+ const[a,b,c,d]=chu.box,w=c-a,h=d-b,ph=it.so%2,cam='#ee7d31',P=(d,o={})=>({d,...o});let r;
+ if(it.kieu=='gach'||it.kieu=='to'){const[x,y,q,z]=chu.dong[it.so];r=it.kieu=='gach'?[P(`M${X(x)} ${Y(y+z+9)}Q${x+q/2} ${Y(y+z+3)} ${X(x+q)} ${Y(y+z+8)}Q${x+q*.55} ${Y(y+z+13)} ${X(x+q*.12)} ${Y(y+z+17)}`,{c:chu.color,w:6})]:[P(`M${x} ${y+z*.52}Q${x+q/2} ${y+z*.46} ${x+q} ${y+z*.54}`,{c:'#ffd84a',w:z*1.02,duoi:1,cap:'butt'})]}
+ else if(it.kieu=='khung'||it.kieu=='vien'){const e=it.kieu=='vien'?-15:9,x=X(a-e),y=Y(b-e),X1=X(c+e),Y1=Y(d+e),q=46;r=[P(`M${x+q} ${y}H${X1-q}Q${X1} ${y} ${X1} ${y+q}V${Y1-q}Q${X1} ${Y1} ${X1-q} ${Y1}H${x+q}Q${x} ${Y1} ${x} ${Y1-q}V${y+q}Q${x} ${y} ${x+q+30} ${y-2}`,it.kieu=='vien'?{c:'#4a68c0',w:4}:{c:cam,w:7})]}
+ else if(it.kieu=='ngoac'){const x=ph?X(c+22):X(a-22),y0=b+h*.12,y1=d-h*.12,m=(y0+y1)/2,s=ph?-14:14;r=[P(`M${x+s} ${y0}Q${x} ${y0} ${x} ${y0+24}V${y1-24}Q${x} ${y1} ${x+s} ${y1}`,{c:'#4a68c0',w:7})]}
+ else if(it.kieu=='nen'){const x0=X(a+w*.08),x1=X(c-w*.08),y=Y(d+10),n=5,s=(x1-x0)/n;let p=`M${x0} ${y}`;for(let i=0;i<n;i++)p+=`Q${x0+s*(i+.5)} ${Y(y+(i%2?-7:9))} ${x0+s*(i+1)} ${y}`;r=[P(p,{c:'#8f969f',w:5})]}
+ else{const s=ph?-1:1,cx=ph?a+w*.1:c-w*.1,cy=b+h*(it.kieu=='sao'?.3:.12);
+  if(it.kieu=='tia')r=[-70,-35,0].map(o=>{const t=o*Math.PI/180,u=30,v=68;return P(`M${X(cx+s*u*Math.cos(t))} ${Y(cy+u*Math.sin(t))}L${X(cx+s*v*Math.cos(t))} ${Y(cy+v*Math.sin(t))}`,{c:cam,w:8})});
+  else{const x=X(cx+s*Math.min(56,w*.12)),y=Y(cy),R=26,q=6;r=[P(`M${x} ${y-R}L${x+q} ${y-q}L${x+R} ${y}L${x+q} ${y+q}L${x} ${y+R}L${x-q} ${y+q}L${x-R} ${y}L${x-q} ${y-q}Z`,{c:'#f2b51d',w:5})]}}
+ return r.map(o=>{const e=mk('path',{d:o.d,fill:'none',stroke:o.c||'#1d1d1f','stroke-width':o.w,'stroke-linecap':o.cap||'round','stroke-linejoin':'round'},g),len=e.getTotalLength();if(o.duoi)g.style.mixBlendMode='multiply';e.setAttribute('stroke-dasharray',`${len} ${len+1}`);return{el:e,len,lift:18,at:s=>{const p=e.getPointAtLength(s);return[p.x,p.y]}}})}
 const boxOf=it=>{const b=it.g.getBBox();return[b.x,b.y,b.x+b.width,b.y+b.height]};
 window.setup=async d=>{D=d;W=d.width;H=d.height;const st=$('#stage');st.setAttribute('width',W);st.setAttribute('height',H);st.setAttribute('viewBox',`0 0 ${W} ${H}`);document.body.style.background=d.background;
  await Promise.all([...document.fonts].map(f=>f.load()));
  for(const it of d.items){const g=it.g=mk('g',{},$('#world'));let strokes=[];
-  if(it.kind=='text')strokes=buildText(it,g);else if(it.kind=='shape')strokes=buildShape(it,g);
+  if(it.kind=='nhan'){const chu=items.find(x=>x.khoa==it.cua);it.x=chu.box[0];it.y=chu.box[1];strokes=buildNhan(it,g,chu)}else if(it.kind=='text')strokes=buildText(it,g);else if(it.kind=='shape')strokes=buildShape(it,g);
   else{it.layers=[];for(const p of it.parts){const r=p.bitmap?await buildBitmap(it,p,g):buildSvg(it,p,g);it.layers.push(r);strokes.push(...r.strokes)}
    for(const l of it.layers)g.appendChild(l.sk)}
   pen(it,strokes);it.box=boxOf(it);items.push(it)}
@@ -92,12 +103,13 @@ window.seek=t=>{const c=camAt(t),z=W/c[2],sx=x=>(x-c[0])*z+W/2,sy=y=>(y-c[1])*z+
   for(const s of it.strokes)dash(s,p>=1?1e9:p*it.tot);
   if(it.layers)for(const l of it.layers){l.col.setAttribute('opacity',pop);l.sk.setAttribute('opacity',1-pop)}
   if(it.fills)it.fills.forEach(f=>f.setAttribute('opacity',pop));
-  if(!it.instant&&q<td+HAND_OUT){const a=it.pen[clamp(Math.round(p*(it.pen.length-1)),0,it.pen.length-1)];hand={x:sx(a[0]),y:sy(a[1]),off:q<HAND_IN&&!it.handKeep?1-out(q/HAND_IN):q>td&&!it.handHold?Math.pow((q-td)/HAND_OUT,2):0}}}
+  if(!it.instant&&q<td+HAND_OUT&&(!hand||it.start>hand.t)){const a=it.pen[clamp(Math.round(p*(it.pen.length-1)),0,it.pen.length-1)];hand={t:it.start,x:sx(a[0]),y:sy(a[1]),off:q<HAND_IN&&!it.handKeep?1-out(q/HAND_IN):q>td&&!it.handHold?Math.pow((q-td)/HAND_OUT,2):0}}}
  const h=$('#hand');if(hand&&D.hand.show){if(!h.firstChild)h.innerHTML=D.tall?D.hand.svg.replace(/L(-?[\d.]+) 1400 L(-?[\d.]+) 1400/g,(_,x,y)=>`L${x-49} 2000 L${y-114} 2000`):D.hand.svg; // khổ dọc cần cẳng tay dài hơn
  const s=D.hand.scale*(D.tall?W*1.15:H)/1080;h.style.display='';h.setAttribute('transform',`translate(${hand.x+hand.off*W*.1} ${hand.y+hand.off*H*.95}) scale(${s})`);sig+=`h${hand.x.toFixed(1)},${hand.y.toFixed(1)},${hand.off.toFixed(3)}`}else h.style.display='none';
  subs.forEach((q,i)=>{const on=t>=q.s&&t<q.e;if(on!==q.on){q.on=on;q.g.style.display=on?'':'none'}if(on)sig+='s'+i});
  return sig};
-window.audit=()=>{const o=[],V=D.tall?[40,130,1040,1400]:[20,15,1900,1065];for(const it of items){const[a,b,c,d]=it.box,f=it.frame,n=it.id||it.text||it.shape||'hình';if(a<f[0]+V[0]||b<f[1]+V[1]||c>f[0]+V[2]||d>f[1]+V[3])o.push(`[${it.beat}] "${n}" sát mép hoặc ra ngoài khung: x ${Math.round(a-f[0])}..${Math.round(c-f[0])}, y ${Math.round(b-f[1])}..${Math.round(d-f[1])}`)}
+window.audit=()=>{const tat=items;return auditCua(tat.filter(i=>i.kind!='nhan'))};
+const auditCua=items=>{const o=[],V=D.tall?[40,130,1040,1400]:[20,15,1900,1065];for(const it of items){const[a,b,c,d]=it.box,f=it.frame,n=it.id||it.text||it.shape||'hình';if(a<f[0]+V[0]||b<f[1]+V[1]||c>f[0]+V[2]||d>f[1]+V[3])o.push(`[${it.beat}] "${n}" sát mép hoặc ra ngoài khung: x ${Math.round(a-f[0])}..${Math.round(c-f[0])}, y ${Math.round(b-f[1])}..${Math.round(d-f[1])}`)}
  const T=items.filter(i=>i.kind=='text');for(const t of T)for(const i of items){if(i===t||(i.kind=='text'&&items.indexOf(i)<items.indexOf(t))||i.kind=='shape'||(i.fades||[]).some(f=>f.start<=t.start)||(t.fades||[]).some(f=>f.start<=i.start))continue;const A=t.box,B=i.kind=='text'?[i.box]:i.parts.map(p=>[p.x-p.w/2,p.y-p.h/2,p.x+p.w/2,p.y+p.h/2]);
   if(B.some(b=>{const ox=Math.min(A[2],b[2])-Math.max(A[0],b[0]),oy=Math.min(A[3],b[3])-Math.max(A[1],b[1]);return ox>12&&oy>12})&&!t.over)o.push(`[${t.beat}] chữ "${t.text.replace(/\n/g,' ')}" chồng lên ${i.id||i.text||'hình ở '+i.beat} (cố ý thì thêm "over":true)`)}
  return o};

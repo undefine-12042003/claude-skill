@@ -30,6 +30,7 @@ Skill này điều phối ba skill khác. Mỗi bước có skill riêng lo chi 
 1. **Chốt đầu vào.** Chủ đề, người xem, độ dài, giọng. Thiếu gì thì chọn mặc định và nói ra: người mới bắt đầu, 60-90 giây, giọng Hải Đăng. Chỉ hỏi khi không đoán được chủ đề.
 2. **Kịch bản.** Viết `kich_ban.md`: lời đọc chia nhịp, câu mở gây tò mò trong 5 giây đầu, một ý chính để nhớ. Số liệu và sự kiện phải tra cứu, ghi link nguồn ở cuối file, vì chúng sẽ đi vào mô tả video. Không tìm được nguồn thì bỏ số đó.
 3. **Dựng video** bằng `video-hd-w5n`, xuất vào `xuat/video.mp4`. Tự xem ảnh từng nhịp và khung hình trích từ MP4 trước khi gửi. Người dùng đưa file giọng riêng thì xin luôn lời nguyên văn: không có lời thì phụ đề và mốc vẽ chỉ là phỏng đoán.
+   **Quy tắc bắt buộc: lúc nào có tiếng thì lúc đó phải đang vẽ.** Tiếng cất lên là tay bắt đầu vẽ ngay, không chờ tới từ khoá; không có đoạn nào nghe tiếng mà khung trống hoặc hình đứng yên. Khi phân cảnh, mỗi câu đọc phải có ít nhất một thứ để vẽ từ chữ đầu tiên, nhịp trên 8 giây có từ 3 thứ trở lên. Chạy `check` và chỉ render khi không còn dòng "CÓ TIẾNG MÀ KHÔNG VẼ" và thời gian tay không vẽ dưới 12% thời gian có tiếng. Sau khi render, trích khung ở 0,5 giây sau lúc bắt đầu của từng nhịp: khung nào cũng phải có nét vẽ hoặc bàn tay.
 4. **Gửi video ngay** để người dùng xem trong lúc bạn làm tiếp. Ghi rõ những gì bạn chưa kiểm được, ví dụ bạn không nghe được cách đọc.
 5. **Ảnh bìa** bằng `thumbnail-video`: 2 phương án YouTube, 2 phương án TikTok.
 6. **Nội dung đăng** bằng `noi-dung-dang-video`.
@@ -51,6 +52,7 @@ Lặp lại đến khi người dùng nói duyệt. Skill này dừng ở bộ f
 
 - [ ] `xuat/` có đủ video, `.srt`, ảnh bìa hai cỡ, `noi_dung_dang.txt`
 - [ ] Video có tiếng, đúng độ dài, chữ không bị che
+- [ ] Có tiếng là có nét vẽ: `check` không báo "CÓ TIẾNG MÀ KHÔNG VẼ", không khung nào trống khi đang đọc
 - [ ] Ảnh bìa đọc được ở cỡ nhỏ (đã xem `xem_thumbnail_nho.png`)
 - [ ] `kiem.mjs` báo đạt, mốc chương khớp video cuối
 - [ ] Tiêu đề và ảnh bìa không hứa điều video không có
