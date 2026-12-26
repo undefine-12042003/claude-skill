@@ -1,0 +1,55 @@
+{
+ "don_vi": "giây",
+ "canh": [
+  {
+   "canh": 1,
+   "ten": "Mở",
+   "bat_dau": 0,
+   "cau": [
+    {
+     "loi": "Có một câu ai cũng nói bằng ý tốt, mà đôi khi, lại làm người ta mệt thêm.",
+     "bat_dau": 0,
+     "ket_thuc": 3.85
+    },
+    {
+     "loi": "Đó là câu \"cố lên\".",
+     "bat_dau": 4.6,
+     "ket_thuc": 5.53
+    }
+   ],
+   "ket_thuc": 5.53,
+   "nghi_sau": 0.7,
+   "file": "giong_theo_canh/canh_01.wav"
+  },
+  {
+   "canh": 2,
+   "ten": "Đêm trong bếp",
+   "bat_dau": 6.23,
+   "cau": [
+    {
+     "loi": "Mười một giờ đêm.",
+     "bat_dau": 6.23,
+     "ket_thuc": 6.87
+    },
+    {
+     "loi": "Thảo ngồi một mình trong bếp.",
+     "bat_dau": 7.53,
+     "ket_thuc": 8.48
+    },
+    {
+     "loi": "Ba cô nằm viện đã ba tuần.",
+     "bat_dau": 9.08,
+     "ket_thuc": 10.408
+    },
+    {
+     "loi": "Sáng đi làm, chiều vào viện, tối về còn một bồn chén chưa rửa.",
+     "bat_dau": 10.858,
+     "ket_thuc": 14.229
+    }
+   ],
+   "ket_thuc": 14.229,
+   "nghi_sau": 0.8,
+   "file": "giong_theo_canh/canh_02.wav"
+  }
+ ]
+}

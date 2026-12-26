@@ -1,0 +1,141 @@
+// Máy dựng: mỗi khung hình = trung bình của nhiều lần vẽ lệch nhau một chút
+// (thời gian, điểm ảnh, ống kính, vị trí đèn). Một phép cộng dồn cho ra cùng lúc
+// nhòe chuyển động, xóa phông, bóng đổ mềm, bóng khe và khử răng cưa.
+import * as THREE from 'three';
+import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
+import { tao_kho } from './do_vat.js';
+import { tai_phong_chu, ve_phu_de, ve_nhan, kiem_chu } from './chu.js';
+import { em, kep, tron } from './nhip.js';
+
+const v3 = a => new THREE.Vector3(...a);
+const halton = (i, b) => { let f = 1, r = 0; while (i > 0) { f /= b; r += f * (i % b); i = Math.floor(i / b); } return r; };
+
+const PHAI = /* glsl */`
+varying vec2 u; uniform sampler2D a; uniform float n, hat, vien, phoi; uniform vec3 am;
+float rnd(vec2 p){ return fract(sin(dot(p, vec2(12.9898,78.233)) + hat) * 43758.5453); }
+vec3 aces(vec3 x){ x*=0.72; return clamp((x*(2.51*x+0.03))/(x*(2.43*x+0.59)+0.14),0.,1.); }
+void main(){
+  vec3 c = texture2D(a,u).rgb / n * phoi * am;
+  vec2 d = (u-.5)*vec2(1.,1.25); float r = dot(d,d);
+  c *= 1. - vien*smoothstep(.12,.62,r);
+  c = aces(c);
+  c = mix(c*12.92, 1.055*pow(max(c,vec3(0.)),vec3(1./2.4))-.055, step(.0031308,c));
+  float l = dot(c, vec3(.299,.587,.114));
+  c = mix(vec3(l), c, 1.06);
+  c += (rnd(gl_FragCoord.xy)-.5)*.026*(1.-l*.6);
+  gl_FragColor = vec4(c,1.);
+}`;
+
+export async function khoi_dong() {
+  const q = new URLSearchParams(location.search), rong = +q.get('rong'), cao = +q.get('cao'), mau = +q.get('mau');
+  await tai_phong_chu();
+  const tu = await (await fetch('/d/tu.json')).json();
+  const moc = tao_moc(tu);
+
+  const r = new THREE.WebGLRenderer({ antialias: false, preserveDrawingBuffer: true, powerPreference: 'high-performance' });
+  r.setPixelRatio(1); r.setSize(rong, cao, false);
+  r.shadowMap.enabled = true; r.shadowMap.type = THREE.PCFShadowMap;
+  r.outputColorSpace = THREE.LinearSRGBColorSpace;
+  if (!r.extensions.get('EXT_color_buffer_float')) throw new Error('Máy không vẽ được ảnh số thực (EXT_color_buffer_float)');
+
+  const canh = new THREE.Scene();
+  const pm = new THREE.PMREMGenerator(r);
+  canh.environment = pm.fromScene(new RoomEnvironment(), 0.04).texture;
+  canh.environmentIntensity = 0.3;
+  const may = new THREE.PerspectiveCamera(40, rong / cao, 0.03, 200);
+  const den = [];
+  const kho = tao_kho({ THREE, canh, den, r });
+  const { default: tao } = await import('/d/canh.js');
+  const tap = await tao({ THREE, canh, kho, moc, em, kep, tron });
+  if (!tap?.goc_may?.length || !tap.dai) throw new Error('canh.js phải trả về { dai, goc_may: [...] }');
+  const gm = tap.goc_may;
+  gm.forEach((g, i) => { if (i && g.t <= gm[i - 1].t) throw new Error(`goc_may[${i}] có t=${g.t} không lớn hơn góc trước`); });
+
+  // cộng dồn cần trộn số thực; máy nào không có thì dùng nửa chính xác
+  const op = { minFilter: THREE.NearestFilter, magFilter: THREE.NearestFilter, depthBuffer: false, type: r.extensions.get('EXT_float_blend') ? THREE.FloatType : THREE.HalfFloatType };
+  const A = new THREE.WebGLRenderTarget(rong, cao, { ...op, depthBuffer: true, type: THREE.HalfFloatType });
+  const B = new THREE.WebGLRenderTarget(rong, cao, op);
+  const phang = new THREE.OrthographicCamera(-1, 1, 1, -1, 0, 1);
+  const vert = 'varying vec2 u; void main(){ u=uv; gl_Position=vec4(position.xy,0.,1.); }';
+  const cong = new THREE.ShaderMaterial({ vertexShader: vert, uniforms: { a: { value: A.texture } }, blending: THREE.CustomBlending, blendSrc: THREE.OneFactor, blendDst: THREE.OneFactor, blendEquation: THREE.AddEquation, depthTest: false, depthWrite: false,
+    fragmentShader: 'varying vec2 u; uniform sampler2D a; void main(){ gl_FragColor=vec4(min(texture2D(a,u).rgb,vec3(24.)),1.); }' });
+  const s = { ...{ phoi_sang: 1, vien_toi: 0.62, am: [1.03, 1, 0.955] }, ...(tap.mau_phim || {}) };
+  const cuoi = new THREE.ShaderMaterial({ vertexShader: vert, fragmentShader: PHAI, depthTest: false, depthWrite: false,
+    uniforms: { a: { value: B.texture }, n: { value: mau }, hat: { value: 0 }, vien: { value: s.vien_toi }, phoi: { value: s.phoi_sang }, am: { value: v3(s.am) } } });
+  const tam = new THREE.Mesh(new THREE.PlaneGeometry(2, 2), cong), c2 = new THREE.Scene(); c2.add(tam);
+
+  const ra = document.createElement('canvas'); ra.width = rong; ra.height = cao;
+  const g2 = ra.getContext('2d');
+  const X = new THREE.Vector3(), Y = new THREE.Vector3(), Z = new THREE.Vector3();
+
+  // Vị trí máy quay là hàm của t: trong một góc thì trôi chậm, giữa hai góc thì vút
+  function tu_the(i, t) {
+    const g = gm[i], het = gm[i + 1]?.t ?? tap.dai, k = kep((t - g.t) / Math.max(0.01, het - g.t), -0.3, 1.3);
+    const D = g.den || {};
+    const lay = (a, b) => b ? a.map((x, j) => x + (b[j] - x) * k) : a;
+    return { vt: lay(g.vt, D.vt), nhin: lay(g.nhin, D.nhin), goc: tron(g.goc ?? 40, D.goc ?? g.goc ?? 40, k), net: g.net, mo: g.mo ?? 0.012, nghieng: tron(g.nghieng ?? 0, D.nghieng ?? g.nghieng ?? 0, k) };
+  }
+  function dat_may(t) {
+    let i = 0; while (i + 1 < gm.length && t >= gm[i + 1].t - vut(i + 1) / 2) i++;
+    let p = tu_the(i, t);
+    const v = vut(i);
+    if (i && v && t < gm[i].t + v / 2) {
+      const k = em.vut((t - (gm[i].t - v / 2)) / v), o = tu_the(i - 1, t), qua = gm[i].qua;
+      const L = (a, b) => a.map((x, j) => tron(x, b[j], k));
+      const vt = qua ? o.vt.map((x, j) => (1 - k) * (1 - k) * x + 2 * k * (1 - k) * qua[j] + k * k * p.vt[j]) : L(o.vt, p.vt);
+      p = { vt, nhin: L(o.nhin, p.nhin), goc: tron(o.goc, p.goc, k), mo: tron(o.mo, p.mo, k), nghieng: tron(o.nghieng, p.nghieng, k), net: undefined };
+    }
+    // rung tay rất nhẹ + rung khi có va chạm
+    const rg = (f, h) => Math.sin(t * f + h) * 0.5 + Math.sin(t * f * 1.7 + h * 2.1) * 0.5;
+    let R = 0.004; for (const x of tap.rung || []) { const d = t - x.t; if (d >= 0 && d < 0.6) R += (x.luc ?? 0.05) * Math.exp(-d * 9) * Math.abs(Math.sin(d * 60 + 1)); }
+    may.position.set(p.vt[0] + rg(1.9, 1) * R, p.vt[1] + rg(2.3, 4) * R, p.vt[2]);
+    X.set(...p.nhin); X.x += rg(1.6, 2) * R; X.y += rg(2.1, 5) * R;
+    may.fov = p.goc; may.up.set(Math.sin(p.nghieng), Math.cos(p.nghieng), 0); may.lookAt(X);
+    return { net: p.net ? may.position.distanceTo(v3(p.net)) : may.position.distanceTo(X), mo: p.mo };
+  }
+  const vut = i => gm[i].vao === 'cat' ? 0 : gm[i].dai_vut ?? 0.42;
+
+  function khung(t, so, fps) {
+    r.setRenderTarget(B); r.setClearColor(0, 1); r.clear();
+    for (let i = 0; i < mau; i++) {
+      const ts = Math.max(0, t + ((i + 0.5) / mau - 0.5) * 0.62 / fps);
+      tap.cap_nhat?.(ts);
+      const { net, mo } = dat_may(ts);
+      may.updateMatrixWorld();
+      // ống kính: dời máy trên một đĩa nhỏ, giữ nguyên mặt phẳng nét
+      const go = halton(i + 1, 2) * Math.PI * 2, ro = Math.sqrt(halton(i + 1, 3)) * mo * Math.min(net, 6) * 0.5;
+      const ox = Math.cos(go) * ro, oy = Math.sin(go) * ro;
+      const cao2 = 2 * Math.tan(may.fov * Math.PI / 360) * net, rong2 = cao2 * may.aspect;
+      may.setViewOffset(rong, cao, halton(i + 1, 5) - 0.5 - ox / rong2 * rong, halton(i + 1, 7) - 0.5 + oy / cao2 * cao, rong, cao);
+      may.matrixWorld.extractBasis(X, Y, Z);
+      may.position.addScaledVector(X, ox).addScaledVector(Y, oy);
+      den.forEach(d => d.lech(halton(i + 1, 3), halton(i + 1, 2), (i + 0.5) / mau, ts));
+      r.setRenderTarget(A); r.setClearColor(tap.nen ?? 0x0c1016, 1); r.clear(); r.render(canh, may);
+      may.clearViewOffset();
+      tam.material = cong; r.autoClear = false; r.setRenderTarget(B); r.render(c2, phang); r.autoClear = true;
+    }
+    cuoi.uniforms.hat.value = (so * 7.13) % 61;
+    tam.material = cuoi; r.setRenderTarget(null); r.render(c2, phang);
+    g2.drawImage(r.domElement, 0, 0);
+    if (!tap.tat_phu_de) ve_phu_de(g2, rong, cao, t, tu, tap.nhan_manh || {});
+    ve_nhan(g2, rong, cao, t, tap.nhan || []);
+  }
+  window.THONG_TIN = { dai: tap.dai, tieng: tap.tieng || [], goc_may: gm.map(g => ({ t: g.t, vao: g.vao || 'vut', dai_vut: g.dai_vut ?? 0.42 })), nhan: tap.nhan || [], loi_chu: kiem_chu(g2, tu, tap.nhan || [], tap.nhan_manh || {}), tu_cuoi: tu.tu.at(-1)?.b };
+  window.ve = (t, so, fps, chat = 0.93) => { khung(t, so, fps); const e = r.getContext().getError(); if (e) throw new Error('WebGL lỗi ' + e); return ra.toDataURL('image/jpeg', chat).slice(23); };
+}
+
+const gon = s => s.normalize('NFC').toLowerCase().replace(/[^\p{L}\p{N}\s]/gu, '').replace(/\s+/g, ' ').trim();
+// moc('cố lên') = lúc bắt đầu đọc cụm đó; moc('cố lên', 2) = lần thứ hai; moc.het('...') = lúc đọc xong
+function tao_moc({ tu, cau }) {
+  const w = tu.map(x => gon(x.w));
+  const tim = (cum, lan = 1) => {
+    const c = gon(cum).split(' ');
+    for (let i = 0, n = 0; i <= w.length - c.length; i++) if (c.every((x, j) => w[i + j] === x) && ++n === lan) return [i, i + c.length - 1];
+    throw new Error(`Không thấy cụm "${cum}" (lần ${lan}) trong tu.json`);
+  };
+  const m = (c, l) => tu[tim(c, l)[0]].a;
+  m.het = (c, l) => tu[tim(c, l)[1]].b;
+  m.cau = i => cau[i];
+  m.canh = n => { const c = cau.filter(x => x.canh === n); if (!c.length) throw new Error('Không có cảnh ' + n); return { a: c[0].a, b: c.at(-1).b }; };
+  return m;
+}

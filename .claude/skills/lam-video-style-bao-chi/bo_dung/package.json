@@ -1,0 +1,7 @@
+{
+  "name": "bo-dung-bao-chi",
+  "private": true,
+  "type": "module",
+  "description": "Bộ dựng video 3D dọc cho skill lam-video-style-bao-chi",
+  "dependencies": { "opentype.js": "2.0.2", "playwright-core": "1.66.1", "three": "0.188.0" }
+}
