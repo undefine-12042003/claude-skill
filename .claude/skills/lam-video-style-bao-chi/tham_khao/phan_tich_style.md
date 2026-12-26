@@ -41,4 +41,4 @@ Tránh: icon phẳng, người que, chữ thay cho hình, mỗi câu một thế
 
 ## Tiếng
 
-Giọng gần như liền mạch, chỉ nghỉ ngắn. Trong đoạn đo được, chỗ nghỉ thấp hơn giọng chừng 12 đến 18 dB chứ không im hẳn, tức là có tiếng động và tiếng nền lấp vào. Mỗi cú vút, va chạm, vật xuất hiện nên có một tiếng ngắn. Chỗ xúc động nhất thì bớt tiếng.
+Giọng gần như liền mạch, chỉ nghỉ ngắn. Trong đoạn đo được, chỗ nghỉ thấp hơn giọng chừng 12 đến 18 dB chứ không im hẳn, tức là có tiếng động và tiếng nền lấp vào. Mỗi cú vút, va chạm, vật xuất hiện nên có một tiếng ngắn. Chỗ xúc động nhất thì bớt tiếng. Nhạc nền chạy một mạch để nối các góc máy lại, đây là yêu cầu của người dùng sau khi xem bản thử không nhạc.

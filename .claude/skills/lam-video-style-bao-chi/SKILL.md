@@ -1,6 +1,6 @@
 ---
 name: lam-video-style-bao-chi
-description: Dựng video dọc TikTok/Reels/Shorts kiểu "báo chí 3D": một đồ vật đóng vai nhân vật, máy quay bay liên tục qua một thế giới 3D, số liệu hóa thành đồ vật, phụ đề chạy từng từ. Dùng khi người dùng nói "lam-video-style-bao-chi", "style báo chí", "video 3D giải thích", hoặc muốn dựng lời đọc có sẵn thành video kiểu này.
+description: Dựng video dọc TikTok/Reels/Shorts kiểu "báo chí 3D", trong đó một đồ vật đóng vai nhân vật, máy quay bay liên tục qua một thế giới 3D, số liệu hóa thành đồ vật, phụ đề chạy từng từ. Dùng khi người dùng nói "lam-video-style-bao-chi", "style báo chí", "video 3D giải thích", hoặc muốn dựng lời đọc có sẵn thành video kiểu này.
 ---
 
 # Làm video style báo chí
@@ -52,6 +52,8 @@ Mở `<tập>/xem_thu/bang.jpg` và nhìn thật. Luôn xem khung 0: nó là th�
 
 **6. Dựng bản cuối:** `dung.mjs --tap <tập> --luong 3` ra `<tập>/xuat/video.mp4`. Bị ngắt giữa chừng thì chạy lại đúng lệnh đó, đoạn nào xong rồi được dùng lại.
 
+Video đã dựng rồi mà chỉ muốn đổi nhạc hay tiếng động thì dùng `--chi-tieng xuat/video.mp4 --ra xuat/video_nhac.mp4`, không phải vẽ lại hình. Cách khai báo nhạc ở [tham_khao/viet_canh.md](tham_khao/viet_canh.md), mục "Nhạc nền".
+
 ## Soát trước khi giao
 
 - [ ] Khung 0 có vật chính và chuyện đang xảy ra, không trống, không đen.
@@ -60,6 +62,7 @@ Mở `<tập>/xem_thu/bang.jpg` và nhìn thật. Luôn xem khung 0: nó là th�
 - [ ] Không có gì quan trọng ở 12% bên phải và 18% dưới cùng (nút và mô tả của TikTok).
 - [ ] Dấu tiếng Việt đúng ở phụ đề, nhãn, thẻ và chữ khối.
 - [ ] Số trên hình khớp số trong lời và khớp nguồn. Chuyện hư cấu có dòng "Câu chuyện minh họa".
+- [ ] Có nhạc nền liền mạch từ đầu tới cuối, đổi không khí theo chặng chuyện, không át giọng.
 - [ ] Nghe lại: tiếng động đúng lúc va chạm, giọng luôn rõ hơn tiếng động.
 - [ ] `ffprobe` cho đúng 1080x1920, 30 hình/giây, thời lượng khớp giọng.
 

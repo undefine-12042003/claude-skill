@@ -1,8 +1,10 @@
 // Tiếng động tự tổng hợp (không dùng file âm thanh của ai), trộn với giọng đọc.
 // tieng: [{ t, loai, am: 1, cao: 1 }]. Tiếng vút của máy quay được thêm tự động.
+// nhac: { bpm, am, doan: [{ t, kieu, luc }] } tự soạn, hoặc { file, tu, am } là nhạc người dùng có quyền dùng; false = tắt
 import fs from 'node:fs';
 import { execFileSync } from 'node:child_process';
 import { ngau } from './nhip.js';
+import { soan } from './nhac.mjs';
 
 const HZ = 48000, TAU = Math.PI * 2;
 const tao = (dai, f) => { const a = new Float32Array(Math.round(dai * HZ)); for (let i = 0; i < a.length; i++) a[i] = f(i / HZ, i); return a; };
@@ -30,21 +32,42 @@ export const LOAI = {
   rung: c => tao(0.42, t => Math.sin(TAU * 165 * c * t) * 0.3 * (Math.sin(TAU * 26 * t) > -0.2 ? 1 : 0.1) * Math.min(1, t * 50, (0.42 - t) * 30)),
 };
 
-export function lam_tieng({ giong, tieng, goc_may, tu, den, ra }) {
+export function lam_tieng({ giong, tieng, goc_may, nhac, dai, tu, den, ra }) {
   const n = Math.round((den - tu) * HZ), nen = new Float32Array(n), kho = {};
-  const dat = (loai, t, v = 1, c = 1, dai) => {
+  const dat = (loai, t, v = 1, c = 1, d) => {
     if (!LOAI[loai]) throw new Error(`Không có tiếng "${loai}". Có: ${Object.keys(LOAI).join(', ')}`);
-    const a = kho[[loai, c, dai]] ??= LOAI[loai](c, dai); let o = Math.round((t - tu) * HZ); for (let i = 0; i < a.length; i++, o++) if (o >= 0 && o < n) nen[o] += a[i] * v;
+    const a = kho[[loai, c, d]] ??= LOAI[loai](c, d); let o = Math.round((t - tu) * HZ); for (let i = 0; i < a.length; i++, o++) if (o >= 0 && o < n) nen[o] += a[i] * v;
   };
   goc_may.forEach((g, i) => { if (i && g.vao !== 'cat') dat('vut', g.t - g.dai_vut / 2 - 0.09, 0.5, 0.9 + (i * 37 % 10) / 40, g.dai_vut); });
   for (const x of tieng) dat(x.loai, x.t, x.am ?? 1, x.cao ?? 1);
   const R = ngau(77); let p = 0; for (let i = 0; i < n; i++) { p += ((R() * 2 - 1) - p) * 0.02; nen[i] += p * 0.022; } // tiếng nền phòng rất khẽ
+
+  let v = new Float32Array(n);
   if (giong) {
-    const b = execFileSync('ffmpeg', ['-v', 'error', '-ss', String(tu), '-t', String(den - tu), '-i', giong, '-ac', '1', '-ar', String(HZ), '-f', 'f32le', '-'], { maxBuffer: 1 << 30 });
-    const v = new Float32Array(b.buffer.slice(b.byteOffset, b.byteOffset + (b.length & ~3))); let dinh = 0; for (const x of v) dinh = Math.max(dinh, Math.abs(x)); const k = dinh ? 0.8 / dinh : 1;
-    let e = 0; for (let i = 0; i < n; i++) { const x = (v[i] || 0) * k; e = Math.max(Math.abs(x), e * 0.99985); nen[i] = nen[i] * (1 - 0.45 * Math.min(1, e * 2.5)) * 1.5 + x; }
+    v = doc(giong, tu, den - tu, 1); let dinh = 0; for (const x of v) dinh = Math.max(dinh, Math.abs(x)); const k = dinh ? 0.8 / dinh : 1; v = v.map(x => x * k);
   }
-  const pcm = Buffer.alloc(44 + n * 2); pcm.write('RIFF', 0); pcm.writeUInt32LE(36 + n * 2, 4); pcm.write('WAVEfmt ', 8); pcm.writeUInt32LE(16, 16); pcm.writeUInt16LE(1, 20); pcm.writeUInt16LE(1, 22); pcm.writeUInt32LE(HZ, 24); pcm.writeUInt32LE(HZ * 2, 28); pcm.writeUInt16LE(2, 32); pcm.writeUInt16LE(16, 34); pcm.write('data', 36); pcm.writeUInt32LE(n * 2, 40);
-  for (let i = 0; i < n; i++) pcm.writeInt16LE(Math.round(Math.tanh(nen[i]) * 32000), 44 + i * 2);
+  // Nhạc nằm dưới giọng khoảng 16 dB, nhô lên nhẹ ở chỗ nghỉ. Đo giọng trước 0,15s để nhạc kịp lùi
+  let L = null, P = null; const muc = (nhac && nhac.am) ?? 1;
+  if (nhac !== false) {
+    if (nhac?.file) {
+      const x = doc(nhac.file, (nhac.tu ?? 0) + tu, den - tu, 2); L = new Float32Array(n); P = new Float32Array(n); let s = 0;
+      for (let i = 0; i < n; i++) { L[i] = x[2 * i] || 0; P[i] = x[2 * i + 1] || 0; s += L[i] ** 2 + P[i] ** 2; }
+      const k = s ? 0.1 / Math.sqrt(s / (2 * n)) : 0; for (let i = 0; i < n; i++) { const e = Math.min(1, (n - i) / HZ) * k; L[i] *= e; P[i] *= e; }
+    } else { const a = Math.round(tu * HZ); [L, P] = soan({ dai, ...nhac }).map(x => x.slice(a, a + n)); }
+  }
+  const pcm = Buffer.alloc(44 + n * 4); pcm.write('RIFF', 0); pcm.writeUInt32LE(36 + n * 4, 4); pcm.write('WAVEfmt ', 8); pcm.writeUInt32LE(16, 16); pcm.writeUInt16LE(1, 20); pcm.writeUInt16LE(2, 22); pcm.writeUInt32LE(HZ, 24); pcm.writeUInt32LE(HZ * 4, 28); pcm.writeUInt16LE(4, 32); pcm.writeUInt16LE(16, 34); pcm.write('data', 36); pcm.writeUInt32LE(n * 4, 40);
+  const som = Math.round(0.15 * HZ), nguong = Math.round(0.3 * HZ); let e = 0, giu = 0, lui = giong ? 1 : 0, e2 = 0;
+  for (let i = 0; i < n; i++) {
+    e = Math.max(Math.abs(v[i] || 0), e * 0.99985);
+    const x = Math.abs(v[i + som] || 0); e2 = Math.max(x, e2 * 0.9998); giu = e2 > 0.05 ? nguong : giu - 1;   // giữ mức lùi qua các kẽ ngắn để nhạc không phập phồng
+    lui += ((giu > 0 ? 1 : 0) - lui) * (giu > 0 ? 1 / (0.12 * HZ) : 1 / (0.45 * HZ));
+    const g = (1 - 0.45 * lui) * 0.62 * muc, d = nen[i] * (1 - 0.45 * Math.min(1, e * 2.5)) * 1.5 + (v[i] || 0);
+    pcm.writeInt16LE(Math.round(Math.tanh(d + (L ? L[i] * g : 0)) * 32000), 44 + i * 4);
+    pcm.writeInt16LE(Math.round(Math.tanh(d + (P ? P[i] * g : 0)) * 32000), 46 + i * 4);
+  }
   fs.writeFileSync(ra, pcm);
+}
+function doc(f, tu, dai, kenh) {
+  const b = execFileSync('ffmpeg', ['-v', 'error', '-ss', String(tu), '-t', String(dai), '-i', f, '-ac', String(kenh), '-ar', String(HZ), '-f', 'f32le', '-'], { maxBuffer: 1 << 30 });
+  return new Float32Array(b.buffer.slice(b.byteOffset, b.byteOffset + (b.length & ~3)));
 }

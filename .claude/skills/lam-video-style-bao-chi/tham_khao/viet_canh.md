@@ -52,6 +52,29 @@ rung:  [{ t, luc: 0.05 }]
 
 Tiếng có sẵn: `roi` va nặng, `go` gõ gỗ, `sanh` chén sứ, `ting` báo tin, `rung` điện thoại rung, `giay` giấy, `tach` tích tắc, `bat` bật ra, `ket` cót két, `vut`. Tiếng vút của máy được thêm tự động.
 
+## Nhạc nền
+
+Luôn có nhạc: thiếu nhạc thì các góc máy nghe rời nhau. Nhạc tự soạn bằng code, chạy một mạch suốt video, tự nhỏ lại khi có giọng. Không khai báo gì thì vẫn có bản trầm mặc định.
+
+```js
+nhac: { bpm: 84, am: 1, doan: [
+  { t: 0, kieu: 'cang', luc: 0.5 },
+  { t: moc.canh(2).a, kieu: 'tram', luc: 0.35 },
+  { t: moc.canh(7).a, kieu: 'am', luc: 0.55 },
+  { t: moc.canh(9).a, kieu: 'sang', luc: 0.75 } ] }
+```
+
+- `kieu`: `tram` buồn lặng, `cang` có vấn đề, `am` nhẹ lòng, `sang` mở ra. Đổi không khí theo **chặng của câu chuyện**, 3 đến 5 lần cho 2 phút, không đổi theo từng góc máy. Chỗ đổi tự dời về đầu ô nhịp gần nhất.
+- `luc` 0 đến 1 là độ dày: dưới 0,35 chỉ có piano thưa và nền dây; trên 0,45 thêm trống mềm; trên 0,6 thêm nhịp lách tách. Hạ `luc` ở chỗ xúc động nhất.
+- `am` là độ lớn. `hat` đổi số để ra biến tấu khác.
+- Dùng bài có sẵn: `nhac: { file: 'nhac.mp3', tu: 12 }`, chỉ khi người dùng có quyền dùng bài đó.
+
+Chỉnh nhạc hay tiếng động thì không cần vẽ lại hình:
+
+```bash
+node <skill>/bo_dung/dung.mjs --tap <tập> --chi-tieng xuat/video.mp4 --ra xuat/video_nhac.mp4
+```
+
 ## Hàm nhịp
 
 | Hàm | Dùng để |

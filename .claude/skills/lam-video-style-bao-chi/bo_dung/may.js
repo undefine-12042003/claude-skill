@@ -120,7 +120,7 @@ export async function khoi_dong() {
     if (!tap.tat_phu_de) ve_phu_de(g2, rong, cao, t, tu, tap.nhan_manh || {});
     ve_nhan(g2, rong, cao, t, tap.nhan || []);
   }
-  window.THONG_TIN = { dai: tap.dai, tieng: tap.tieng || [], goc_may: gm.map(g => ({ t: g.t, vao: g.vao || 'vut', dai_vut: g.dai_vut ?? 0.42 })), nhan: tap.nhan || [], loi_chu: kiem_chu(g2, tu, tap.nhan || [], tap.nhan_manh || {}), tu_cuoi: tu.tu.at(-1)?.b };
+  window.THONG_TIN = { dai: tap.dai, tieng: tap.tieng || [], nhac: tap.nhac ?? null, goc_may: gm.map(g => ({ t: g.t, vao: g.vao || 'vut', dai_vut: g.dai_vut ?? 0.42 })), nhan: tap.nhan || [], loi_chu: kiem_chu(g2, tu, tap.nhan || [], tap.nhan_manh || {}), tu_cuoi: tu.tu.at(-1)?.b };
   window.ve = (t, so, fps, chat = 0.93) => { khung(t, so, fps); const e = r.getContext().getError(); if (e) throw new Error('WebGL lỗi ' + e); return ra.toDataURL('image/jpeg', chat).slice(23); };
 }
 

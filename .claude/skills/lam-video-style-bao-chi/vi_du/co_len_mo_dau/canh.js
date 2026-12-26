@@ -78,6 +78,8 @@ export default async ({ THREE, canh, kho: K, moc, em, kep }) => {
       { a: moc('thảo ngồi'), b: moc('ba cô nằm viện') - 0.1, dong: ['Câu chuyện minh họa'], nho: true, y: 0.065 },
       { a: moc('đã ba tuần') - 0.25, b: moc('sáng đi làm') + 0.12, dong: [{ hop: '21 ngày', mau: 'vang' }] },
     ],
+    // nhạc lặng lúc mở, dày lên khi việc chồng việc
+    nhac: { bpm: 84, doan: [{ t: 0, kieu: 'cang', luc: 0.55 }, { t: NGHE, kieu: 'tram', luc: 0.35 }, { t: T[0], kieu: 'tram', luc: 0.65 }] },
     tieng: [
       { t: T1, loai: 'roi' }, { t: T1 + 0.03, loai: 'go', am: 0.7 }, { t: moc('đôi khi'), loai: 'ket' },
       { t: T2, loai: 'roi', am: 1.1, cao: 0.85 }, { t: moc('mười một giờ') + 0.2, loai: 'tach' }, { t: moc('mười một giờ') + 0.7, loai: 'tach', cao: 0.9 },
