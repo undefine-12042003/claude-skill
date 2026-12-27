@@ -22,6 +22,7 @@ Từ một lời đọc (file giọng + mốc thời gian) dựng ra video 1080x
 | Lúc | File |
 |---|---|
 | Vừa nhận đề bài | [truong_hop.md](tham_khao/truong_hop.md): 15 trường hợp, mỗi trường hợp dùng nhịp, chuyển cảnh, nhạc gì |
+| Chọn thế giới, vật chính | [sang_tao.md](tham_khao/sang_tao.md): từ động từ ra bối cảnh, 6 bối cảnh Việt Nam dựng sẵn |
 | Trước khi vẽ | [ve_phan_canh.md](tham_khao/ve_phan_canh.md): từ lời đọc ra bảng phân cảnh. [phan_tich_style.md](tham_khao/phan_tich_style.md): màu, chữ, vật liệu, ẩn dụ |
 | Đặt góc máy | [nhip_chuyen_canh.md](tham_khao/nhip_chuyen_canh.md): ngắt nhịp, 8 kiểu chuyển, hiệu ứng |
 | Viết code | [viet_canh.md](tham_khao/viet_canh.md): mọi hàm của bộ dựng |
@@ -36,7 +37,15 @@ Từ một lời đọc (file giọng + mốc thời gian) dựng ra video 1080x
 
 ## Các bước
 
-**1. Đổi mốc câu thành mốc từng từ**
+**1. Có mốc từng từ**
+
+Tạo giọng bằng skill `ghep-giong-w5n` thì lấy luôn mốc thật, khỏi ước tính. Mỗi đoạn trong kịch bản (cách nhau dòng trống) thành một cảnh:
+
+```bash
+~/.claude/skills/ghep-giong-w5n/scripts/giong.sh doc loi.txt <tập>/giong_day_du.wav --kieu ke --tu <tập>/tu.json
+```
+
+Giọng có sẵn thì đổi mốc câu thành mốc từng từ:
 
 ```bash
 node <skill>/bo_dung/moc.mjs --moc <tập>/moc_thoi_gian.json --giong <tập>/giong_day_du.wav --ra <tập>/tu.json
@@ -46,9 +55,9 @@ Mốc trong câu là ước tính theo độ dài chữ, dấu ngắt được k
 
 **2. Chọn trường hợp.** Đối chiếu lời đọc với bảng trong `truong_hop.md`, chọn đúng một loại, ghi vào đầu `<tập>/phan_canh.md` cùng nhịp, kiểu chuyển chính và mẫu nhạc. Nói cho người dùng biết đã chọn loại nào và vì sao trong một câu.
 
-**3. Viết bảng phân cảnh trước khi viết code.** Theo `ve_phan_canh.md`: chọn vật chính, một thế giới, bảng vai, rồi bảng từng góc. Mỗi góc phải trả lời được "tắt tiếng thì người xem hiểu gì?". Ghi vào `<tập>/phan_canh.md`.
+**3. Viết bảng phân cảnh trước khi viết code.** Theo `sang_tao.md` chọn động từ, thế giới, vật chính; rồi theo `ve_phan_canh.md` lập bảng vai và bảng từng góc. Đưa người dùng 2 đến 3 ý thế giới khác nhau để chọn, trừ khi họ bảo làm luôn. Mỗi góc phải trả lời được "tắt tiếng thì người xem hiểu gì?". Ghi vào `<tập>/phan_canh.md`.
 
-**4. Viết `<tập>/canh.js`.** Chép khung từ [vi_du/co_len_mo_dau/canh.js](vi_du/co_len_mo_dau/canh.js); muốn xem đủ các kiểu chuyển, chia đôi khung, biển lật, con dấu, cân thì xem [vi_du/bo_chuyen_canh/canh.js](vi_du/bo_chuyen_canh/canh.js). Tra hàm ở [tham_khao/viet_canh.md](tham_khao/viet_canh.md). Làm từng cảnh kể chuyện một, xem ảnh rồi mới sang cảnh sau.
+**4. Viết `<tập>/canh.js`.** Chép khung từ [vi_du/co_len_mo_dau/canh.js](vi_du/co_len_mo_dau/canh.js); muốn xem đủ các kiểu chuyển, chia đôi khung, biển lật, con dấu, cân thì xem [vi_du/bo_chuyen_canh/canh.js](vi_du/bo_chuyen_canh/canh.js); một video trọn vẹn dùng bối cảnh sẵn thì xem [vi_du/ghe_no/canh.js](vi_du/ghe_no/canh.js). Tra hàm ở [tham_khao/viet_canh.md](tham_khao/viet_canh.md). Làm từng cảnh kể chuyện một, xem ảnh rồi mới sang cảnh sau.
 
 **5. Xem ảnh tĩnh, sửa, lặp lại**
 
