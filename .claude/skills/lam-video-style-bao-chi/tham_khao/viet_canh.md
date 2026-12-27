@@ -130,6 +130,8 @@ Chất liệu `K.vl`: `son`, `nhua`, `kim_loai`, `su`, `kinh`, `go`, `vai_bo`, `
 
 Vật ghép đẹp hơn khi có: cạnh bo tròn, hai chất liệu trở lên, một chi tiết nhỏ (đinh ốc, viền, vết mòn, tem). Khối trơn một màu nhìn như đồ chơi chưa xong.
 
+**Bối cảnh dựng sẵn:** `boi_canh('ben_song' | 'cho_dem' | 'tap_hoa' | 'san_thuong' | 'duong_que' | 'lop_hoc', { THREE, canh, kho: K })`, xem [sang_tao.md](sang_tao.md).
+
 **Hình từ bên ngoài:** chỉ dùng thứ người dùng tự có hoặc giấy phép CC0 (ví dụ Poly Haven, ambientCG), để trong thư mục tập, nạp qua `/d/ten_file`, và ghi nguồn vào `nguon_hinh.txt`. Không cần cũng làm được.
 
 ## Dựng nhanh hay đẹp
