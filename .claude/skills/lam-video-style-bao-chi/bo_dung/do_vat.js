@@ -196,28 +196,6 @@ export function tao_kho({ canh, den, r }) {
     g.mo = k => { ban.rotation.y = -k * 1.9; return g; }; return g;
   };
 
-  /* ---------- đạo cụ cho con số ---------- */
-  // Biển hai mặt: .lat(0) thấy mặt trước, .lat(1) thấy mặt sau. Gốc ở tâm. Dùng cho "tưởng là A, thật ra là B"
-  K.bien_lat = ({ truoc = 'A', sau = 'B', rong = 1.2, cao = 0.6, mau = ['#b5392f', '#2f7d57'], chu = '#fff6e2', vien = 0x3a2a1c } = {}) => {
-    const mat = (s, m) => K.vl.anh(K.anh(1024, Math.round(1024 * cao / rong), (g, w, h) => { g.fillStyle = m; g.fillRect(0, 0, w, h); loang(g, w, h, 14, 0.07, 81); hat(g, w, h, 7000, 0.05, 82); g.strokeStyle = chu; g.lineWidth = w * 0.012; g.strokeRect(w * 0.03, w * 0.03, w * 0.94, h - w * 0.06); K.viet(g, s, w / 2, h / 2, w * 0.82, h * 0.6, chu); }), { roughness: 0.6 });
-    const A = K.lam(new THREE.PlaneGeometry(rong, cao), mat(truoc, mau[0]), { dau: [0, 0, 0.041], do_bong: false }), B = K.lam(new THREE.PlaneGeometry(rong, cao), mat(sau, mau[1]), { dau: [0, 0, -0.041], quay: [Math.PI, 0, 0], do_bong: false });
-    const q = K.nhom(K.hop(rong + 0.07, cao + 0.07, 0.075, K.vl.go('#5d3f29', [1, 1], 17), { dau: [0, -(cao + 0.07) / 2, 0], bo: 0.02 }), A, B), g = K.nhom(q); void vien;
-    g.lat = k => { q.rotation.x = -k * Math.PI; return g; }; return g;
-  };
-  // Con dấu gỗ, gốc ở mặt dấu. Độ cao lấy từ dap(t, t0)
-  K.con_dau = ({ r: b = 0.2, mau = 0x9c3b2e } = {}) => K.nhom(K.tru(b, b, 0.09, K.vl.nhua(mau, 0.6)), K.tien([[0, 0.09], [b * 0.92, 0.09], [b * 0.9, 0.17], [b * 0.34, 0.26], [b * 0.26, 0.44], [b * 0.46, 0.56], [b * 0.5, 0.68], [b * 0.3, 0.79], [0, 0.81]], K.vl.go('#8a5a34', [1, 1], 18)));
-  // Cân đĩa. .nghieng(k): -1 đĩa trái nặng, 1 đĩa phải nặng. .trai / .phai là nhóm để đặt đồ lên đĩa
-  K.can_dia = ({ cao = 1.7, rong = 1.5, mau = 0xb98d45 } = {}) => {
-    const m = K.vl.kim_loai(mau, 0.3), g = K.nhom(K.tien([[0, 0], [0.42, 0], [0.42, 0.05], [0.3, 0.1], [0.06, 0.16], [0.045, cao], [0, cao]], m)), don = K.nhom(K.hop(rong, 0.05, 0.06, m, { dau: [0, -0.025, 0] }), K.lam(new THREE.SphereGeometry(0.075, 24, 16), m)); don.position.y = cao; g.add(don);
-    const dia = [-1, 1].map(s => { const d = new THREE.Group(), day = cao * 0.52, R2 = rong * 0.27; for (let i = 0; i < 3; i++) { const a = i * 2.094 + 0.5; d.add(K.ong([[0, 0, 0], [Math.cos(a) * R2 * 0.5, -day / 2, Math.sin(a) * R2 * 0.5], [Math.cos(a) * R2, -day, Math.sin(a) * R2]], 0.007, m)); } d.add(K.tien([[0, -day - 0.05], [R2 * 0.6, -day - 0.045], [R2, -day], [R2 * 0.97, -day + 0.012], [R2 * 0.58, -day - 0.03], [0, -day - 0.035]], Object.assign(K.vl.kim_loai(mau, 0.3), { side: THREE.DoubleSide }))); const mat = new THREE.Group(); mat.position.y = -day - 0.03; d.add(mat); d.mat = mat; d.s = s; g.add(d); return d; });
-    g.trai = dia[0].mat; g.phai = dia[1].mat; g.nghieng = k => { const a = -k * 0.3; don.rotation.z = a; dia.forEach(d => d.position.set(Math.cos(a) * rong / 2 * d.s, cao + Math.sin(a) * rong / 2 * d.s, 0)); return g; }; return g.nghieng(0);
-  };
-  // Chồng vật giống nhau. .den(n) hiện n cái (n lẻ: cái trên cùng đang rơi xuống). tao(i) trả về vật, gốc ở đáy
-  K.chong = ({ tao, n = 10, day = 0.08, lech = 0.02, hat: seed = 5 } = {}) => {
-    const R = ngau(seed), g = new THREE.Group(), ds = Array.from({ length: n }, (_, i) => { const o = tao(i); o.userData.x = (R() - 0.5) * lech * 2; o.userData.z = (R() - 0.5) * lech * 2; o.rotation.y = (R() - 0.5) * 0.12; g.add(o); return o; });
-    g.den = m => { ds.forEach((o, i) => { const k = Math.min(1, Math.max(0, m - i)); o.visible = k > 0; o.position.set(o.userData.x, i * day + (1 - k) ** 2 * 0.7, o.userData.z); }); g.cao = Math.min(n, m) * day; return g; }; return g.den(0);
-  };
-
   /* ---------- đèn ---------- */
   // Đèn chính có bóng mềm. ban_kinh càng lớn bóng càng mềm
   K.den_chinh = ({ mau = 0xffd3a1, cuong = 60, vt = [0, 5, 0], nham = [0, 0, 0], goc = 0.9, vien = 0.6, ban_kinh = 0.25, bong = 2048 } = {}) => {

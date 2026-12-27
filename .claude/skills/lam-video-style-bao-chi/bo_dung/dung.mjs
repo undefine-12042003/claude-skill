@@ -24,14 +24,7 @@ tin.loi_chu.forEach(x => console.warn('! ' + x));
 const goc = tin.goc_may.map((g, i, a) => (a[i + 1]?.t ?? tin.dai) - g.t);
 goc.forEach((d, i) => { if (d > 4) console.warn(`! Góc máy ${i} (t=${tin.goc_may[i].t.toFixed(2)}) giữ ${d.toFixed(1)}s, dài hơn nhịp của style này`); });
 if (tin.tu_cuoi > tin.dai) console.warn(`! Lời đọc hết ở ${tin.tu_cuoi}s nhưng video chỉ dài ${tin.dai}s`);
-console.log(`Tập dài ${tin.dai}s, ${goc.length} góc máy, trung bình ${(tin.dai / goc.length).toFixed(2)}s một góc, giữa ${[...goc].sort((a, b) => a - b)[goc.length >> 1].toFixed(2)}s`);
-{ // nhịp: bao nhiêu góc mỗi 10 giây và dùng những kiểu chuyển nào
-  const d10 = Array.from({ length: Math.ceil(tin.dai / 10) }, (_, i) => tin.goc_may.filter(g => g.t >= i * 10 && g.t < i * 10 + 10).length), kv = {};
-  tin.goc_may.slice(1).forEach(g => kv[g.vao] = (kv[g.vao] || 0) + 1);
-  console.log(`Góc mỗi 10 giây: ${d10.join(' ')}. Chuyển cảnh: ${Object.entries(kv).map(([k, v]) => `${k} ${v}`).join(', ')}`);
-  tin.goc_may.forEach((g, i, a) => { if (i > 1 && !['cat', 'vut'].includes(g.vao) && g.vao === a[i - 1].vao) console.warn(`! Góc ${i - 1} và ${i} cùng vào bằng "${g.vao}", hiệu ứng lặp liền nhau`); if (a[i - 1]?.chia && g.vao === 'vut') console.warn(`! Góc ${i}: rời khung chia đôi thì dùng 'cat', đừng dùng vút`); });
-  const manh = tin.goc_may.filter(g => !['cat', 'vut'].includes(g.vao)).length; if (goc.length >= 12 && manh > goc.length * 0.25) console.warn(`! ${manh}/${goc.length} góc dùng chuyển cảnh đặc biệt, nhiều quá sẽ hết tác dụng`);
-}
+console.log(`Tập dài ${tin.dai}s, ${goc.length} góc máy, trung bình ${(tin.dai / goc.length).toFixed(2)}s một góc`);
 const xem = path.join(tap, 'xem_thu'); 
 
 if (co.anh) {
@@ -69,7 +62,7 @@ const tu = +(co.tu || 0), den = Math.min(+(co.den || tin.dai), tin.dai), n0 = Ma
 const ra = path.resolve(tap, co.ra || (nhap ? 'xuat/nhap.mp4' : 'xuat/video.mp4')); fs.mkdirSync(path.dirname(ra), { recursive: true });
 // Khóa theo nội dung: sửa cảnh hoặc bộ dựng thì đoạn cũ tự bỏ, máy tắt giữa chừng thì chạy lại sẽ làm tiếp
 const dau = crypto.createHash('sha1');
-const KHONG_VE = new Set(['package.json', 'package-lock.json', 'tieng.mjs', 'nhac.mjs', 'moc.mjs', 'dung.mjs', 'chung.mjs', 'moc_thoi_gian.json', 'mau_nhac.js']); // đổi mấy file này không làm hình khác đi
+const KHONG_VE = new Set(['package.json', 'package-lock.json', 'tieng.mjs', 'nhac.mjs', 'moc.mjs', 'dung.mjs', 'chung.mjs', 'moc_thoi_gian.json']); // đổi mấy file này không làm hình khác đi
 const gom = d => fs.readdirSync(d).filter(f => /\.(m?js|html|json)$/.test(f) && !KHONG_VE.has(f)).sort().forEach(f => dau.update(f).update(fs.readFileSync(path.join(d, f))));
 gom(GOC); gom(tap); dau.update([rong, mau, fps].join());
 const tam = path.join(tap, 'tam_dung', dau.digest('hex').slice(0, 12)); if (co.lai) fs.rmSync(tam, { recursive: true, force: true }); fs.mkdirSync(tam, { recursive: true });

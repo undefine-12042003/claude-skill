@@ -1,6 +1,6 @@
 # claude-skill
 
-Bộ 15 skill Claude cá nhân, tự đồng bộ hằng ngày từ `~/.claude/skills`.
+Bộ 16 skill Claude cá nhân, tự đồng bộ hằng ngày từ `~/.claude/skills`.
 
 ## Danh mục
 
@@ -60,6 +60,14 @@ Công cụ hỗ trợ chung.
 | Skill | Công dụng | Bản claude.ai |
 |---|---|---|
 | [find-skills](.claude/skills/find-skills/SKILL.md) | Tìm và cài thêm skill từ cộng đồng. | [zip](claude-ai/find-skills.zip) |
+
+### Chưa phân nhóm
+
+Skill mới, thêm vào `danh_muc.json` để xếp nhóm.
+
+| Skill | Công dụng | Bản claude.ai |
+|---|---|---|
+| [lam-video-style-bao-chi](.claude/skills/lam-video-style-bao-chi/SKILL.md) | Dựng video dọc TikTok/Reels/Shorts kiểu "báo chí 3D", trong đó một đồ vật đóng vai nhân vật, máy quay bay liên tục qua một thế giới 3D, số liệu hóa thành đồ vật… | [zip](claude-ai/lam-video-style-bao-chi.zip) |
 
 ## Cách dùng
 
