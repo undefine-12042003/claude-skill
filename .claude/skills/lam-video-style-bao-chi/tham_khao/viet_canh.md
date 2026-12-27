@@ -36,9 +36,19 @@ Va chạm rơi đúng **đầu** từ nói về nó. Máy nên tới nơi sớm 
 ```js
 { t, vt: [x,y,z], nhin: [x,y,z], goc: 42,       // vị trí, điểm nhìn, góc ống kính (độ)
   den: { vt, nhin, goc, nghieng },              // trôi chậm tới đây trong lúc giữ góc
-  vao: 'cat', dai_vut: 0.42, qua: [x,y,z],      // cắt thẳng; độ dài cú vút; bay vòng qua điểm này
+  vao: 'cat', dai_vut: 0.42, qua: [x,y,z],      // kiểu chuyển vào góc này; độ dài; vút vòng qua điểm này
+  nhip_may: 'ham',                              // deu | ham | phong | em: cách máy trôi trong góc
+  theo: t => [x,y,z],                           // cộng vào vt và nhin: máy bám theo vật
+  chia: { vt, nhin, goc, den, nhip_may },       // nửa dưới khung là góc máy thứ hai
+  tieng_vut: 0.5,                               // độ lớn tiếng chuyển, 0 là tắt
   mo: 0.012, net: [x,y,z], nghieng: 0.06 }      // độ xóa phông; điểm lấy nét; nghiêng máy (radian)
 ```
+
+`vao`: `vut` (mặc định, bay liền), `cat`, `lia` (`huong`: trai, phai, len, xuong), `lao`, `che` (`huong`, `mau_che` hoặc `vat_che: <vật riêng, rộng khoảng 0,5, cao khoảng 0,9>`), `toi`. Chọn kiểu nào thì xem [nhip_chuyen_canh.md](nhip_chuyen_canh.md). `lia`, `lao`, `che`, `toi` đổi cảnh đúng ở `t`, không bay xuyên thế giới, nên hai nơi có thể ở rất xa nhau.
+
+Khung chia đôi: mỗi nửa rộng gần bằng cao nên thấy rộng hơn, đưa máy lại gần. Phụ đề nằm ở nửa dưới, chừa chỗ cho nó. Vào và ra bằng `cat`. Dựng lâu gấp đôi.
+
+`sang: t => 1` (cạnh `cap_nhat`) nhân độ sáng cả khung, dùng cho đèn chớp hoặc tối dần.
 
 `t` là giữa cú vút. Mặc định lấy nét ở `nhin`. Cảnh cận macro tăng `mo` lên 0,03; cảnh rộng giảm còn 0,006. Khung dọc rất hẹp: ở `goc: 42`, đứng cách d thì bề ngang thấy được chỉ khoảng 0,43 d.
 
@@ -50,9 +60,11 @@ tieng: [{ t, loai: 'roi', am: 1, cao: 1 }]
 rung:  [{ t, luc: 0.05 }]
 ```
 
-Tiếng có sẵn: `roi` va nặng, `go` gõ gỗ, `sanh` chén sứ, `ting` báo tin, `rung` điện thoại rung, `giay` giấy, `tach` tích tắc, `bat` bật ra, `ket` cót két, `vut`. Tiếng vút của máy được thêm tự động.
+Tiếng có sẵn: `roi` va nặng, `go` gõ gỗ, `sanh` chén sứ, `ting` báo tin, `rung` điện thoại rung, `giay` giấy, `tach` tích tắc, `bat` bật ra, `ket` cót két, `dap` đóng dấu, `xu` tiền xu, `lat` biển lật, `tat` công tắc, `dang` dâng dần 1,1 giây, `vut`. Tiếng vút của máy được thêm tự động.
 
 ## Nhạc nền
+
+Nhanh nhất là lấy mẫu theo loại video bằng `nhac_mau()`, xem [nhac_nen.md](nhac_nen.md). Dưới đây là cách khai báo tay.
 
 Luôn có nhạc: thiếu nhạc thì các góc máy nghe rời nhau. Nhạc tự soạn bằng code, chạy một mạch suốt video, tự nhỏ lại khi có giọng. Không khai báo gì thì vẫn có bản trầm mặc định.
 
@@ -64,8 +76,9 @@ nhac: { bpm: 84, am: 1, doan: [
   { t: moc.canh(9).a, kieu: 'sang', luc: 0.75 } ] }
 ```
 
-- `kieu`: `tram` buồn lặng, `cang` có vấn đề, `am` nhẹ lòng, `sang` mở ra. Đổi không khí theo **chặng của câu chuyện**, 3 đến 5 lần cho 2 phút, không đổi theo từng góc máy. Chỗ đổi tự dời về đầu ô nhịp gần nhất.
+- `kieu`: `tram` buồn lặng, `cang` có vấn đề, `am` nhẹ lòng, `sang` mở ra, `bi_an` rình rập, `vui` tinh nghịch. Đổi không khí theo **chặng của câu chuyện**, 3 đến 5 lần cho 2 phút, không đổi theo từng góc máy. Chỗ đổi tự dời về đầu ô nhịp gần nhất.
 - `luc` 0 đến 1 là độ dày: dưới 0,35 chỉ có piano thưa và nền dây; trên 0,45 thêm trống mềm; trên 0,6 thêm nhịp lách tách. Hạ `luc` ở chỗ xúc động nhất.
+- `lang: [{ a, b, con: 0.1 }]` rút nhạc trong khoảng đó để một câu đứng riêng.
 - `am` là độ lớn. `hat` đổi số để ra biến tấu khác.
 - Dùng bài có sẵn: `nhac: { file: 'nhac.mp3', tu: 12 }`, chỉ khi người dùng có quyền dùng bài đó.
 
@@ -83,6 +96,12 @@ node <skill>/bo_dung/dung.mjs --tap <tập> --chi-tieng xuat/video.mp4 --ra xuat
 | `em.ra / vao / hai / vut / nay` | làm mềm: tới nơi êm, tăng tốc, hai đầu êm, rất gắt, nảy lò xo |
 | `roi(t, t0, h, g, nay)` | độ cao của vật rơi, chạm đúng lúc `t0` |
 | `lun(t, t0)` | lún rồi rung tắt dần sau va chạm |
+| `hien_ra(t, t0, d)` | bật ra vọt quá cỡ rồi về, dùng cho `scale` |
+| `dap(t, t0, h)` | độ cao con dấu, chạm đúng `t0`, giữ một nhịp rồi nhấc |
+| `lac(t, t0, luc)` | rung lắc tắt dần, dùng cho `rotation` |
+| `cung(p, q, h, k)` | điểm trên đường ném từ p tới q |
+| `dem(t, a, b, x, y)` | số chạy từ x tới y, dừng êm |
+| `so_le(i, n, t0, dai)` | mốc vào của vật thứ i trong đàn n vật |
 
 ## Kho đồ vật `K`
 
@@ -97,6 +116,10 @@ node <skill>/bo_dung/dung.mjs --tap <tập> --chi-tieng xuat/video.mp4 --ra xuat
 | `K.lich({tieu_de, tuan})` | `.gach(n)` gạch n ngày |
 | `K.cua({rong, cao})` | `.mo(k)` 0 đóng, 1 mở |
 | `K.the({rong, cao, dong, nen, ve})` | thẻ giấy, gốc ở tâm |
+| `K.bien_lat({truoc, sau, rong, cao, mau})` | `.lat(k)` 0 mặt trước, 1 mặt sau; gốc ở tâm |
+| `K.con_dau({r})` | gốc ở mặt dấu, độ cao lấy từ `dap` |
+| `K.can_dia({cao, rong})` | `.nghieng(k)` -1 trái nặng, 1 phải nặng; đặt đồ vào `.trai`, `.phai` |
+| `K.chong({tao: i => vật, n, day})` | `.den(m)` hiện m cái, cái cuối đang rơi; `.cao` |
 | `K.to()`, `K.dia()`, `K.den_tha()` | chén, đĩa, đèn thả |
 
 Khối cơ bản để ghép vật mới: `K.hop(w,h,d,vl,{bo,dau,quay})`, `K.tru(r_dưới,r_trên,h,vl)`, `K.tien([[r,y],...],vl)` tiện tròn, `K.ong([[x,y,z],...],r,vl)`, `K.tam(w,h,vl)`, `K.nhom(...)`.
@@ -111,7 +134,7 @@ Vật ghép đẹp hơn khi có: cạnh bo tròn, hai chất liệu trở lên, 
 
 ## Dựng nhanh hay đẹp
 
-`--mau` là số lần vẽ cho mỗi khung: 6 để xem thử, 16 cho bản cuối, 24 nếu cú vút còn thấy bóng ma. `--luong` là số trình duyệt chạy song song: máy có card đồ họa thử 3. `cap_nhat` đổi canvas càng ít càng nhanh, nên dùng khóa trong `.man`.
+`--mau` là số lần vẽ cho mỗi khung: 6 để xem thử, 16 cho bản cuối, 24 nếu vật nhanh còn thấy bóng ma. Lúc vút, lia, che bộ dựng tự vẽ dày gấp ba. `--luong` là số trình duyệt chạy song song: máy có card đồ họa thử 3. `cap_nhat` đổi canvas càng ít càng nhanh, nên dùng khóa trong `.man`.
 
 ## Lỗi hay gặp
 
