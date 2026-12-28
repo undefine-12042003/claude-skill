@@ -1,6 +1,6 @@
 # claude-skill
 
-Bộ 16 skill Claude cá nhân, tự đồng bộ hằng ngày từ `~/.claude/skills`.
+Bộ 17 skill Claude cá nhân, tự đồng bộ hằng ngày từ `~/.claude/skills`.
 
 ## Danh mục
 
@@ -67,6 +67,7 @@ Skill mới, thêm vào `danh_muc.json` để xếp nhóm.
 
 | Skill | Công dụng | Bản claude.ai |
 |---|---|---|
+| [lam-pos-app](.claude/skills/lam-pos-app/SKILL.md) | Thiết kế và lập trình app POS bán hàng (nhà hàng, cafe, bán lẻ, spa, tính giờ) cho Android, iOS, macOS, Windows, Linux và web, theo các mẫu UI đúc kết từ PosApp… | [zip](claude-ai/lam-pos-app.zip) |
 | [lam-video-style-bao-chi](.claude/skills/lam-video-style-bao-chi/SKILL.md) | Dựng video dọc TikTok/Reels/Shorts kiểu "báo chí 3D", trong đó một đồ vật đóng vai nhân vật, máy quay bay liên tục qua một thế giới 3D, số liệu hóa thành đồ vật… | [zip](claude-ai/lam-video-style-bao-chi.zip) |
 
 ## Cách dùng
